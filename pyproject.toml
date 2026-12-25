@@ -25,7 +25,6 @@ pytorch = ["torch>=2.4"]
 tensorflow = ["tensorflow>=2.16", "keras>=3.3"]
 examples = ["torchvision", "ipykernel", "matplotlib"]
 tensorflow-examples = ["tensorflow>=2.16", "keras>=3.3", "ipykernel", "matplotlib"]
-dev = ["build>=1.2", "nbformat>=5.9"]
 
 [project.urls]
 Repository = "https://github.com/DhruboSaha/ZENITH"
