@@ -1,6 +1,4 @@
-# ZENITH
-
-**Adaptive learning rates from gradient-norm history.**
+# ZENITH: An Optimizer with Automatic Learning Rate Scheduling
 
 PyTorch and TensorFlow/Keras optimizers for **ZENITH: An Algorithm for Automated Learning Rate
 Adaptation** (AAAI 2027). ZENITH is built into the optimizer: use the normal
