@@ -75,20 +75,22 @@ class _ZenithAdaptive:
             # A resource scatter writes one entry, not a copy of the entire window.
             write = self.lr_window.value.scatter_nd_update(tf.reshape(index, (1, 1)), tf.reshape(norm, (1,)))
         with tf.control_dependencies([write]):
-            summed = self.lr_window_sum.assign(running)
-            recorded = self.last_grad_norm.assign(norm)
+            # Keras 3.3 wrapper assignments return None; the backing TensorFlow
+            # resource operations provide dependency tensors on every version.
+            summed = self.lr_window_sum.value.assign(running)
+            recorded = self.last_grad_norm.value.assign(norm)
         with tf.control_dependencies([summed, recorded]):
-            count = self.step_count.assign_add(1)
+            count = self.step_count.value.assign_add(1)
 
         def update_lr():
             mean = running / tf.cast(self._zenith_window_size, tf.float64)
-            peak = self.lr_max_so_far.assign(tf.maximum(self.lr_max_so_far, mean))
+            peak = self.lr_max_so_far.value.assign(tf.maximum(self.lr_max_so_far, mean))
             next_lr = tf.cond(peak > tf.constant(1e-8, tf.float64),
                               lambda: self._zenith_initial_lr * (mean / peak),
                               lambda: tf.identity(self._zenith_initial_lr))
             next_lr = tf.cast(next_lr, self.learning_rate.dtype)
             return tf.cond(tf.not_equal(next_lr, self.learning_rate),
-                           lambda: self.learning_rate.assign(next_lr),
+                           lambda: self.learning_rate.value.assign(next_lr),
                            lambda: tf.identity(self.learning_rate))
 
         return tf.cond(count >= self.window_size, update_lr, lambda: tf.identity(self.learning_rate))
