@@ -1,4 +1,8 @@
-"""ZENITH optimizers. TensorFlow is available through ``zenith.tensorflow``."""
+"""ZENITH optimizers for PyTorch and TensorFlow/Keras.
+
+Choose ``zenith.pytorch`` or ``zenith.tensorflow`` for framework-specific
+imports. Top-level optimizer names retain the original PyTorch interface.
+"""
 
 from importlib import import_module
 
@@ -7,11 +11,10 @@ __version__ = "0.2.0"
 
 
 def __getattr__(name):
-    modules = {"ZENITH_SGD": "sgd", "ZENITH_Adam": "adam", "ZENITH_AdamW": "adamw"}
-    if name not in modules:
+    if name not in __all__:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
     try:
-        value = getattr(import_module(f".{modules[name]}", __name__), name)
+        value = getattr(import_module(".pytorch", __name__), name)
     except ModuleNotFoundError as error:
         if error.name == "torch":
             raise ModuleNotFoundError("Install the PyTorch extra: pip install 'zenith-optim[pytorch]'") from error

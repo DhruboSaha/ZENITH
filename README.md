@@ -15,6 +15,7 @@ ZENITH is available for SGD, Adam, and AdamW in PyTorch and TensorFlow/Keras. Re
 
 Requires Python 3.10+. Choose PyTorch 2.4+ or TensorFlow 2.16+ with Keras 3.3+.
 Each backend can be installed and used without the other.
+Use `zenith.pytorch` for PyTorch and `zenith.tensorflow` for TensorFlow/Keras.
 
 ```bash
 git clone https://github.com/DhruboSaha/ZENITH.git
@@ -35,7 +36,7 @@ Use `ZENITH_SGD` in place of SGD and keep your usual training loop. You still ne
 
 ```python
 import torch
-from zenith import ZENITH_SGD
+from zenith.pytorch import ZENITH_SGD
 
 optimizer = ZENITH_SGD(model.parameters(), lr=0.1, window_size=5000)
 criterion = torch.nn.CrossEntropyLoss()
@@ -50,7 +51,7 @@ for inputs, targets in train_loader:
 The other variants have the same interface:
 
 ```python
-from zenith import ZENITH_Adam, ZENITH_AdamW
+from zenith.pytorch import ZENITH_Adam, ZENITH_AdamW
 
 # Choose one optimizer for your model.
 optimizer = ZENITH_Adam(model.parameters(), lr=0.001, window_size=5000)
