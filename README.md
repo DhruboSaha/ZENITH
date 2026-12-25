@@ -127,66 +127,6 @@ cells from top to bottom. A GPU is recommended for the full 200-epoch run.
 Each run saves CSV metrics, figures, and a model/optimizer checkpoint to a
 new directory under `runs/`.
 
-### Other notebooks and training scripts
-
-The [PyTorch MNIST notebook](examples/MNIST.ipynb) uses a small demonstration
-CNN and lets you choose SGD, Adam, or AdamW. The PyTorch training script uses
-the same demonstration model for MNIST and CIFAR-10:
-
-```bash
-python examples/train.py --dataset mnist --optimizer sgd --epochs 15
-python examples/train.py --dataset cifar10 --optimizer adam --epochs 15
-python examples/train.py --dataset cifar10 --optimizer adamw --epochs 15
-```
-
-Select a device with `--device cpu` or `--device cuda:0`. Omitting `--lr` uses
-the selected optimizer's default. CSV metrics and resumable optimizer/model
-state are written to a new directory under `runs/`.
-
-For a quick offline smoke test:
-
-```bash
-python examples/train.py --dataset cifar10 --optimizer adamw --epochs 1 \
-    --fake-data --device cpu --batch-size 8 --num-workers 0 --window-size 2
-```
-
-With full data and batch size 128, the default 5,000-step window fills during
-epoch 11 on MNIST and epoch 13 on CIFAR-10. A short constant-LR run alone does
-not exercise adaptation. Synthetic-data smoke-test accuracy is not a benchmark.
-
-### Original experiment architectures in TensorFlow
-
-[MNIST TensorFlow](examples/MNIST_TensorFlow.ipynb) ports the supplied
-CIFAR-style EfficientNetB0 and defaults to 50 epochs, seed 42.
-It offers SGD, Adam, and AdamW selections. The TensorFlow training script
-also supports all three optimizers with the original experiment architectures;
-its CIFAR-10 default is 150 epochs. The CIFAR-10 notebook above is the
-200-epoch SGD example. Both retain batch size 128 and window size 5,000.
-
-```bash
-python examples/tensorflow_train.py --dataset mnist --optimizer sgd
-python examples/tensorflow_train.py --dataset cifar10 --optimizer sgd
-python examples/tensorflow_train.py --dataset cifar10 --optimizer adam
-python examples/tensorflow_train.py --dataset cifar10 --optimizer adamw
-```
-
-The TensorFlow runner preserves the original 32×32 RGB MNIST preparation,
-light affine augmentation, CIFAR-10 reflect crop/flip, normalization constants,
-model layouts, explicit symmetric padding and BN retention/epsilon. Block
-drop-connect is disabled to match the supplied EfficientNet's effective graph;
-classifier dropout remains 0.2. Framework RNGs, resize interpolation and BN
-running-variance conventions differ, so these are faithful ports rather than
-bitwise training reproductions.
-
-The runner explicitly uses epsilon=1e-8 for Adam/AdamW and weight_decay=0.01
-for AdamW to match the previous runs' configured values. These overrides are
-separate from the standalone TensorFlow classes' native Keras defaults.
-`--data-root` can reuse an existing trusted torchvision MNIST/CIFAR-10 cache;
-otherwise the official Keras loaders are used. Batch/epoch CSVs and `last.keras`
-are saved each epoch. As in the original logs, `Validation` means the test split.
-`--train-limit`, `--test-limit` and `--window-size` allow explicitly marked short
-validation runs; leave dataset limits unset for full experiments.
-
 ## Tests
 
 ```bash
