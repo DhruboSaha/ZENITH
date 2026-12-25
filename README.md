@@ -6,7 +6,7 @@
 <h3 align="center">Dhrubo Saha</h3>
 
 PyTorch and TensorFlow/Keras optimizers for **ZENITH: An Algorithm for Automated Learning Rate
-Adaptation** (AAAI 2027). ZENITH is built into the optimizer: use the normal
+Adaptation**. ZENITH is built into the optimizer: use the normal
 PyTorch training loop without a separate learning-rate scheduler.
 
 ```python
