@@ -4,7 +4,6 @@
 
 <h3 align="center">AAAI 2027</h3>
 <h3 align="center">Dhrubo Saha</h3>
-<h3 align="center">Georgia Institute of Technology</h3>
 
 PyTorch and TensorFlow/Keras optimizers for **ZENITH: An Algorithm for Automated Learning Rate
 Adaptation** (AAAI 2027). ZENITH is built into the optimizer: use the normal
