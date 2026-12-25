@@ -24,6 +24,7 @@ class ZENITH_AdamW(_ZenithAdaptive, AdamW):
 
     Requires Python-scalar LRs and dense gradients. Capturable, differentiable
     and fused modes are unsupported. With AMP, unscale gradients before step.
+    Nonfinite gradient norms are rejected before updating parameters.
     Do not attach an external LR scheduler.
     """
 

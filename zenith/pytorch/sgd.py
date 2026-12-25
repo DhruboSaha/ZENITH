@@ -26,6 +26,7 @@ class ZENITH_SGD(SGD):
     before step; the reference experiments use full precision without AMP.
     Sparse gradients, differentiable SGD, fused SGD, and CUDA graph capture
     are not supported. ``foreach`` retains PyTorch SGD's default behavior.
+    Nonfinite gradient norms are rejected before updating parameters.
     Do not combine this optimizer with an external LR scheduler.
     """
 
@@ -36,8 +37,7 @@ class ZENITH_SGD(SGD):
     ):
         if isinstance(window_size, bool) or not isinstance(window_size, int) or window_size < 1:
             raise ValueError("window_size must be a positive integer")
-        if differentiable or fused:
-            raise ValueError("ZENITH_SGD requires differentiable=False and fused=False/None")
+        self._validate_execution_options({"differentiable": differentiable, "fused": fused})
         super().__init__(
             params, lr=lr, momentum=momentum, dampening=dampening,
             weight_decay=weight_decay, nesterov=nesterov, maximize=maximize,
@@ -51,9 +51,15 @@ class ZENITH_SGD(SGD):
         self.step_count = 0
         self._applied_scale = 1.0
 
+    @staticmethod
+    def _validate_execution_options(options):
+        if any(options.get(key, False) for key in ("differentiable", "fused")):
+            raise ValueError("ZENITH_SGD requires differentiable=False and fused=False/None")
+
     def add_param_group(self, param_group):
         """Include new parameters in the global norm and the current schedule."""
         group = dict(param_group)
+        self._validate_execution_options(group)
         initial_lr = group.get("lr", self.defaults["lr"])
         if isinstance(initial_lr, torch.Tensor):
             raise TypeError("ZENITH_SGD requires scalar Python learning rates")
@@ -76,6 +82,8 @@ class ZENITH_SGD(SGD):
         val_l2 = torch.nn.utils.clip_grad_norm_(
             self._norm_params, max_norm=float("inf")
         ).item()
+        if not math.isfinite(val_l2):
+            raise RuntimeError("Nonfinite ZENITH gradient norm")
         super().step()
 
         if len(self.lr_window) == self.window_size:
@@ -119,6 +127,8 @@ class ZENITH_SGD(SGD):
         """Restore the running sum verbatim, rather than recomputing its rounding."""
         if "zenith" not in state_dict or state_dict["zenith"].get("version") != 1:
             raise ValueError("Expected a version-1 ZENITH_SGD state_dict")
+        for group in state_dict["param_groups"]:
+            self._validate_execution_options(group)
         state = dict(state_dict)
         history = deepcopy(state.pop("zenith"))
         super().load_state_dict(state)
