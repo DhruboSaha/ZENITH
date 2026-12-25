@@ -98,20 +98,26 @@ The `zenith.tensorflow` imports do not load or require PyTorch.
 
 ## 📓 Examples
 
-These two notebooks train **VGG19 on CIFAR-10 with ZENITH_SGD for 200 epochs**.
+These notebooks train the reference models from scratch with **ZENITH_SGD**.
+The new MNIST, CIFAR-100, and Food-101 runs are in progress. Their saved outputs
+will be added after the full runs finish; CIFAR-10 already includes completed output.
+
 They include saved outputs and separate plots of gradient norm, learning rate,
-loss, and accuracy. You can read the results immediately or run the cells one
-at a time to train the model yourself.
+loss, and accuracy. You can read the results or run the cells one at a time.
 
-| Framework | Notebook |
-| --- | --- |
-| PyTorch | [CIFAR-10 with ZENITH SGD](examples/CIFAR10_PyTorch.ipynb) |
-| TensorFlow / Keras | [CIFAR-10 with ZENITH SGD](examples/CIFAR10_TensorFlow.ipynb) |
+| Dataset | Model | Epochs | PyTorch | TensorFlow / Keras |
+| --- | --- | ---: | --- | --- |
+| MNIST | EfficientNetB0 | 50 | [Notebook](examples/MNIST_PyTorch.ipynb) | [Notebook](examples/MNIST_TensorFlow.ipynb) |
+| CIFAR-10 | VGG19 | 200 | [Notebook](examples/CIFAR10_PyTorch.ipynb) | [Notebook](examples/CIFAR10_TensorFlow.ipynb) |
+| CIFAR-100 | ResNet50 | 125 | [Notebook](examples/CIFAR100_PyTorch.ipynb) | [Notebook](examples/CIFAR100_TensorFlow.ipynb) |
+| Food-101 | DLA | 125 | [Notebook](examples/Food101_PyTorch.ipynb) | [Notebook](examples/Food101_TensorFlow.ipynb) |
 
-Both use an initial LR of `0.1`, a window size of `5000`, batch size `128`,
-and seed `44`. The model, data preparation, optimizer, and training loop are
-defined in the notebook. All 50,000 training images are used, and the official
-10,000-image test set is evaluated after each epoch.
+All examples use an initial LR of `0.1`, a window size of `5000`, and batch
+size `128`, with the remaining SGD parameters at their defaults. CIFAR-10 uses
+seed `44`; MNIST, CIFAR-100, and Food-101 use seed `42`, following their reference
+experiments. Each notebook defines its model, data preparation, optimizer,
+and training loop. Training uses the full official training split, and the
+full official test split is evaluated after each epoch.
 
 ### 🛠️ Notebook setup
 
@@ -127,7 +133,7 @@ For an editable installation, add `-e` to the command. Changes to the local
 optimizer code will then take effect without reinstalling.
 
 Select the installed Python environment as the Jupyter kernel, then run the
-cells from top to bottom. A GPU is recommended for the full 200-epoch run.
+cells from top to bottom. A GPU is recommended for the full training runs.
 Each run saves CSV metrics, figures, and a model/optimizer checkpoint to a
 new directory under `runs/`.
 
