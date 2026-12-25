@@ -25,6 +25,7 @@ class ZENITH_Adam(_ZenithAdaptive, Adam):
 
     Requires Python-scalar LRs and dense gradients. Capturable, differentiable
     and fused modes are unsupported. With AMP, unscale gradients before step.
+    Nonfinite gradient norms are rejected before updating parameters.
     Do not combine with an external LR scheduler. decoupled_weight_decay=True
     requires a PyTorch version whose native Adam supports that option; use
     ZENITH_AdamW for a dedicated AdamW interface.

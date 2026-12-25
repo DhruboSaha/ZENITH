@@ -58,6 +58,8 @@ class _ZenithAdaptive:
         val_l2 = torch.nn.utils.clip_grad_norm_(
             self._norm_params, max_norm=float("inf")
         ).item()
+        if not math.isfinite(val_l2):
+            raise RuntimeError("Nonfinite ZENITH gradient norm")
         super().step()
 
         if len(self.lr_window) == self.window_size:
