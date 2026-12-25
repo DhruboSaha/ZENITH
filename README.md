@@ -1,5 +1,3 @@
-# ZENITH: An Optimizer with Automatic Learning Rate Scheduling
-
 <h1 align="center">
   ZENITH: An Optimizer with Automatic Learning Rate Scheduling
 </h1>
