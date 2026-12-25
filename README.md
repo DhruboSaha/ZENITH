@@ -2,7 +2,7 @@
   ZENITH: An Optimizer with Automatic Learning Rate Scheduling
 </h1>
 
-<h2 align="center">AAAI 2027</h2>
+<h3 align="center">AAAI 2027</h3>
 <h3 align="center">Dhrubo Saha</h3>
 <h3 align="center">Georgia Institute of Technology</h3>
 
