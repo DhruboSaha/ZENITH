@@ -5,6 +5,6 @@ title: "ZENITH: An Algorithm for Automated Learning Rate Adaptation"
 authors:
   - family-names: Saha
     given-names: Dhrubo
-version: 0.1.0
+version: 0.2.0
 repository-code: "https://github.com/DhruboSaha/ZENITH"
 license: MIT
