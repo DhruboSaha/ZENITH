@@ -1,4 +1,4 @@
-"""TensorFlow ports of the original MNIST and CIFAR-10 training setups."""
+"""Reference TensorFlow training helpers used by regression tests."""
 import argparse
 import csv
 from datetime import datetime
@@ -13,7 +13,7 @@ import numpy as np
 import tensorflow as tf
 
 from zenith.tensorflow import ZENITH_SGD, ZENITH_Adam, ZENITH_AdamW
-from tensorflow_models import vgg19, efficientnet_b0
+from _tensorflow_models import vgg19, efficientnet_b0
 
 OPTIMIZERS={'sgd':ZENITH_SGD,'adam':ZENITH_Adam,'adamw':ZENITH_AdamW}
 
