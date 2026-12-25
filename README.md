@@ -89,9 +89,6 @@ The Keras parameter is `learning_rate`; PyTorch uses `lr`. These classes
 inherit native Keras SGD, Adam and AdamW; native update rules are retained.
 The `zenith.tensorflow` imports do not load or require PyTorch.
 
-For checkpointing and supported training modes, see the
-[TensorFlow / Keras reference](docs/tensorflow.md).
-
 ## Examples
 
 These two notebooks train **VGG19 on CIFAR-10 with ZENITH_SGD for 200 epochs**.
@@ -101,7 +98,7 @@ at a time to train the model yourself.
 
 | Framework | Notebook |
 | --- | --- |
-| PyTorch | [CIFAR-10 with ZENITH SGD](examples/CIFAR10.ipynb) |
+| PyTorch | [CIFAR-10 with ZENITH SGD](examples/CIFAR10_PyTorch.ipynb) |
 | TensorFlow / Keras | [CIFAR-10 with ZENITH SGD](examples/CIFAR10_TensorFlow.ipynb) |
 
 Both use an initial LR of `0.1`, a window size of `5000`, batch size `128`,
@@ -126,40 +123,6 @@ Select the installed Python environment as the Jupyter kernel, then run the
 cells from top to bottom. A GPU is recommended for the full 200-epoch run.
 Each run saves CSV metrics, figures, and a model/optimizer checkpoint to a
 new directory under `runs/`.
-
-## Tests
-
-```bash
-python -m pip install -e '.[pytorch,dev]'
-python -m unittest discover -s tests -v
-python -m build
-```
-
-Tests use an independent, unmodified training function extracted from the
-author's reference notebooks. The fixture is included under `tests/`, so the
-suite needs neither experiment notebooks nor datasets. It checks exact losses,
-norms, LR trajectories, weights and native moment buffers, including 5,005
-updates across the default window. Coverage also includes closures, parameter
-groups, native optimizer options, and checkpoint resumption before, at and
-after the window fills. CUDA checks run when a CUDA device is available.
-
-GitHub Actions runs CPU checks on the minimum supported PyTorch and current
-PyTorch versions, validates notebooks, and builds and imports the wheel.
-
-For TensorFlow-only testing:
-
-```bash
-python -m pip install -e '.[tensorflow,dev]'
-python -m unittest discover -s tests -p 'test_tensorflow*.py' -v
-```
-
-Tests compare native Keras optimizers plus an independent Python reference
-controller in eager and graph modes, including 5,005 updates for all variants,
-moment/AMSGrad/EMA state, loss scaling, invalid-gradient handling, Keras model
-training, and exact deterministic checkpoint resumption. Offline model and data
-pipeline tests exercise the original experiment architectures too. CI tests
-TensorFlow 2.16.2 / Keras 3.3.3 and current TensorFlow/Keras in environments
-without PyTorch. CUDA TensorFlow execution is not claimed by the CPU test suite.
 
 ## Citation
 
