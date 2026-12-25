@@ -89,20 +89,6 @@ The Keras parameter is `learning_rate`; PyTorch uses `lr`. These classes
 inherit native Keras SGD, Adam and AdamW; native update rules are retained.
 The `zenith.tensorflow` imports do not load or require PyTorch.
 
-TensorFlow / Keras defaults:
-
-| Optimizer | Default initial LR | Native default epsilon | Native default weight decay |
-| --- | --- | --- | --- |
-| `ZENITH_SGD` | `0.1` | — | `None` |
-| `ZENITH_Adam` | `0.001` | `1e-7` | `None` |
-| `ZENITH_AdamW` | `0.001` | `1e-7` | `0.004` |
-
-All variants default to `window_size=5000`. SGD's initial LR of `0.1` matches
-the reference experiments. Other defaults are native Keras defaults. Keras
-and PyTorch differ in Adam epsilon conventions, SGD momentum semantics when
-LR changes, and weight-decay handling. In particular, Keras's optional
-`weight_decay` is decoupled. Same-named settings do not imply
-bitwise-equivalent training across frameworks.
 
 ## How the schedule works
 
