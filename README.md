@@ -94,6 +94,21 @@ For checkpointing and supported training modes, see the
 
 ## Examples
 
+These two notebooks train **VGG19 on CIFAR-10 with ZENITH_SGD for 200 epochs**.
+They include saved outputs and separate plots of gradient norm, learning rate,
+loss, and accuracy. You can read the results immediately or run the cells one
+at a time to train the model yourself.
+
+| Framework | Notebook |
+| --- | --- |
+| PyTorch | [CIFAR-10 with ZENITH SGD](examples/CIFAR10.ipynb) |
+| TensorFlow / Keras | [CIFAR-10 with ZENITH SGD](examples/CIFAR10_TensorFlow.ipynb) |
+
+Both use an initial LR of `0.1`, a window size of `5000`, batch size `128`,
+and seed `44`. The model, data preparation, optimizer, and training loop are
+defined in the notebook. All 50,000 training images are used, and the official
+10,000-image test set is evaluated after each epoch.
+
 ### Notebook setup
 
 From the cloned repository, install the dependencies for your framework:
@@ -107,14 +122,16 @@ python -m pip install '.[pytorch,examples]'
 For an editable installation, add `-e` to the command. Changes to the local
 optimizer code will then take effect without reinstalling.
 
-### PyTorch notebooks
+Select the installed Python environment as the Jupyter kernel, then run the
+cells from top to bottom. A GPU is recommended for the full 200-epoch run.
+Each run saves CSV metrics, figures, and a model/optimizer checkpoint to a
+new directory under `runs/`.
 
-The PyTorch notebooks [MNIST](examples/MNIST.ipynb) and [CIFAR-10](examples/CIFAR10.ipynb)
-show how to choose any of the three optimizers. They use a small demonstration
-CNN, rather than the paper's benchmark architectures, and evaluate the official
-test split each epoch. They are usage examples, not the full experimental suite.
+### Other notebooks and training scripts
 
-The same helper is available as a script:
+The [PyTorch MNIST notebook](examples/MNIST.ipynb) uses a small demonstration
+CNN and lets you choose SGD, Adam, or AdamW. The PyTorch training script uses
+the same demonstration model for MNIST and CIFAR-10:
 
 ```bash
 python examples/train.py --dataset mnist --optimizer sgd --epochs 15
@@ -141,9 +158,10 @@ not exercise adaptation. Synthetic-data smoke-test accuracy is not a benchmark.
 
 [MNIST TensorFlow](examples/MNIST_TensorFlow.ipynb) ports the supplied
 CIFAR-style EfficientNetB0 and defaults to 50 epochs, seed 42.
-[CIFAR-10 TensorFlow](examples/CIFAR10_TensorFlow.ipynb) ports VGG19 and defaults
-to 150 epochs, seed 44. Both retain batch size 128 and window size 5,000,
-and offer SGD, Adam and AdamW selections.
+It offers SGD, Adam, and AdamW selections. The TensorFlow training script
+also supports all three optimizers with the original experiment architectures;
+its CIFAR-10 default is 150 epochs. The CIFAR-10 notebook above is the
+200-epoch SGD example. Both retain batch size 128 and window size 5,000.
 
 ```bash
 python examples/tensorflow_train.py --dataset mnist --optimizer sgd
@@ -162,7 +180,7 @@ bitwise training reproductions.
 
 The runner explicitly uses epsilon=1e-8 for Adam/AdamW and weight_decay=0.01
 for AdamW to match the previous runs' configured values. These overrides are
-separate from the standalone TensorFlow classes' native defaults above.
+separate from the standalone TensorFlow classes' native Keras defaults.
 `--data-root` can reuse an existing trusted torchvision MNIST/CIFAR-10 cache;
 otherwise the official Keras loaders are used. Batch/epoch CSVs and `last.keras`
 are saved each epoch. As in the original logs, `Validation` means the test split.
