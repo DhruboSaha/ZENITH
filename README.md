@@ -57,19 +57,6 @@ optimizer = ZENITH_Adam(model.parameters(), lr=0.001, window_size=5000)
 # optimizer = ZENITH_AdamW(model.parameters(), lr=0.001, window_size=5000)
 ```
 
-PyTorch defaults:
-
-| Optimizer | Default initial LR | Default weight decay | Native update rule |
-| --- | --- | --- | --- |
-| `ZENITH_SGD` | `0.1` | `0` | PyTorch SGD |
-| `ZENITH_Adam` | `0.001` | `0` | PyTorch Adam |
-| `ZENITH_AdamW` | `0.001` | `0.01` | PyTorch AdamW |
-
-All variants default to `window_size=5000`. SGD's initial LR of `0.1` matches
-the reference experiments; it differs from native SGD's default of `0.001`.
-Adam and AdamW retain `betas=(0.9, 0.999)`, `eps=1e-8`, and `amsgrad=False`.
-SGD retains zero momentum by default. Supported native settings such as
-momentum, weight decay, AMSGrad and `foreach` can be passed normally.
 
 ### TensorFlow / Keras
 
