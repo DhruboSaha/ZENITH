@@ -9,7 +9,7 @@
 
 ZENITH automatically adjusts the learning rate during training, reducing the need to manually design a learning-rate schedule. It is available for SGD, Adam, and AdamW in PyTorch and TensorFlow/Keras.
 
-Use a ZENITH optimizer in place of its standard counterpart and keep your usual training loop. No separate learning-rate scheduler is needed.
+Use a ZENITH optimizer in place of its standard counterpart (e.g. ZENITH_SGD instead of SGD) and keep your usual training loop. No separate learning-rate scheduler is needed.
 
 ## Installation
 
