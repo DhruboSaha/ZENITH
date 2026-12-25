@@ -90,74 +90,7 @@ inherit native Keras SGD, Adam and AdamW; native update rules are retained.
 The `zenith.tensorflow` imports do not load or require PyTorch.
 
 
-## How the schedule works
 
-For each optimizer step:
-
-1. Measure the global L2 norm of the available raw gradients.
-2. Perform the native optimizer update with the current learning rate.
-3. Update the bounded window and its running sum.
-4. Once the window is full, update the historical maximum of its rolling mean
-   and set the learning rate for the **next** step:
-
-   ```text
-   next_lr = initial_lr * rolling_mean / maximum_rolling_mean_so_far
-   ```
-
-The initial LR is unchanged until the window fills. If the historical maximum
-is at most `1e-8`, the initial LR is retained. There is no patience, additional
-smoothing, LR floor or finite-threshold gradient clipping. A later rise in the
-rolling mean can raise the LR again, up to the group's initial LR.
-
-The PyTorch implementation preserves the reference norm computation
-(`clip_grad_norm_(..., max_norm=float('inf')).item()`), running-sum arithmetic
-and update order. Adam's moments and AdamW's decoupled decay are handled by
-PyTorch; ZENITH uses raw gradient norms, not preconditioned updates.
-
-Parameter groups keep their own initial LRs and share one global multiplier.
-Only parameters owned by the optimizer contribute to the norm. Call `step()`
-once per actual update when accumulating gradients; window size counts updates,
-not examples or epochs.
-
-### PyTorch logging
-
-After `step()`, `optimizer.last_grad_norm` exposes the norm already computed,
-and `optimizer.param_groups[0]['lr']` is the LR for the next update. Capture
-that group LR **before** `step()` if you want to log the LR actually used.
-
-### PyTorch checkpoints
-
-Use the ordinary optimizer state-dict interface:
-
-```python
-torch.save({
-    "model": model.state_dict(),
-    "optimizer": optimizer.state_dict(),
-}, "checkpoint.pt")
-
-checkpoint = torch.load("checkpoint.pt", map_location="cpu", weights_only=True)
-model.load_state_dict(checkpoint["model"])
-optimizer.load_state_dict(checkpoint["optimizer"])
-```
-
-Restore into the same ZENITH optimizer class and parameter-group layout.
-Checkpoints preserve native optimizer buffers and the complete ZENITH window,
-running sum, maximum and step count. The saved window size overrides the
-constructor's window size. Full stochastic-training reproducibility also
-requires restoring the surrounding model/data RNG state and training position.
-
-### PyTorch execution modes
-
-Use dense gradients and scalar Python learning rates. Fused and differentiable
-optimizer modes and CUDA graph capture are unsupported. Adam/AdamW reject
-`capturable=True` as well. With AMP, unscale gradients before the optimizer
-step. Do not attach another LR scheduler or manually rewrite group LRs.
-Adam's optional `decoupled_weight_decay=True` is available when supported by
-the installed native PyTorch Adam; `ZENITH_AdamW` is the dedicated AdamW variant.
-
-The window requires O(window_size) scalar storage and O(1) bookkeeping per
-update. The norm reduction and scalar GPU synchronization remain part of the
-implementation; no zero-overhead or speedup claim is made for this package.
 
 ## TensorFlow / Keras details
 
