@@ -229,3 +229,5 @@ checkpoints/
 *.pt
 *.pth
 *.ckpt
+*.keras
+.venv-*/
