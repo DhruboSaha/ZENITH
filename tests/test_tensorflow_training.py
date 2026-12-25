@@ -9,9 +9,9 @@ TF_AVAILABLE=importlib.util.find_spec('tensorflow') is not None
 if TF_AVAILABLE:
     import numpy as np
     import tensorflow as tf
-    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'examples'))
-    from tensorflow_models import vgg19,efficientnet_b0
-    from tensorflow_train import preprocess,affine_mnist,make_datasets,train_experiment
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from _tensorflow_models import vgg19,efficientnet_b0
+    from _tensorflow_training import preprocess,affine_mnist,make_datasets,train_experiment
 
 
 @unittest.skipUnless(TF_AVAILABLE,'TensorFlow extra not installed')
