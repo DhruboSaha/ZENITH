@@ -1,5 +1,9 @@
 # ZENITH: An Optimizer with Automatic Learning Rate Scheduling
 
+**AAAI 2027**<br>
+**Dhrubo Saha**<br>
+Georgia Institute of Technology
+
 PyTorch and TensorFlow/Keras optimizers for **ZENITH: An Algorithm for Automated Learning Rate
 Adaptation** (AAAI 2027). ZENITH is built into the optimizer: use the normal
 PyTorch training loop without a separate learning-rate scheduler.
