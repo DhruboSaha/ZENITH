@@ -29,7 +29,7 @@ These commands install from this repository and do not assume a PyPI release.
 
 ## Usage
 
-Use `ZENITH_SGD` in place of SGD and keep your usual training loop.
+Use `ZENITH_SGD` in place of SGD and keep your usual training loop. You still need to set the initial learning rate as usual.
 
 ### PyTorch
 
