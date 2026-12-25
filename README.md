@@ -5,15 +5,11 @@
 <h3 align="center">AAAI 2027</h3>
 <h3 align="center">Dhrubo Saha</h3>
 
-PyTorch and TensorFlow/Keras optimizers for **ZENITH: An Algorithm for Automated Learning Rate
-Adaptation**. ZENITH is built into the optimizer: use the normal
-PyTorch training loop without a separate learning-rate scheduler.
+## Overview
 
-```python
-from zenith import ZENITH_SGD, ZENITH_Adam, ZENITH_AdamW
+ZENITH automatically adjusts the learning rate during training, reducing the need to manually design a learning-rate schedule. It is available for SGD, Adam, and AdamW in PyTorch and TensorFlow/Keras.
 
-optimizer = ZENITH_Adam(model.parameters())
-```
+Use a ZENITH optimizer in place of its standard counterpart and keep your usual training loop. No separate learning-rate scheduler is needed.
 
 ## Installation
 
