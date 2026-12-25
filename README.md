@@ -24,27 +24,20 @@ python -m pip install '.[pytorch]'
 # python -m pip install '.[tensorflow]'
 ```
 
-For editable installation with the example notebooks:
-
-```bash
-python -m pip install -e '.[pytorch,examples]'
-# Or: python -m pip install -e '.[tensorflow-examples]'
-```
-
 The distribution is named `zenith-optim`; the Python import is `zenith`.
 These commands install from this repository and do not assume a PyPI release.
-The top-level optimizer imports below select PyTorch; TensorFlow optimizers
-are under `zenith.tensorflow` and do not load or require PyTorch.
 
 ## Usage
 
-Choose an optimizer and train normally:
+Use `ZENITH_SGD` in place of SGD and keep your usual training loop.
+
+### PyTorch
 
 ```python
 import torch
-from zenith import ZENITH_Adam
+from zenith import ZENITH_SGD
 
-optimizer = ZENITH_Adam(model.parameters(), lr=0.001, window_size=5000)
+optimizer = ZENITH_SGD(model.parameters(), lr=0.1, window_size=5000)
 criterion = torch.nn.CrossEntropyLoss()
 
 for inputs, targets in train_loader:
@@ -57,12 +50,14 @@ for inputs, targets in train_loader:
 The other variants have the same interface:
 
 ```python
-from zenith import ZENITH_SGD, ZENITH_AdamW
+from zenith import ZENITH_Adam, ZENITH_AdamW
 
 # Choose one optimizer for your model.
-optimizer = ZENITH_SGD(model.parameters(), lr=0.1, window_size=5000)
+optimizer = ZENITH_Adam(model.parameters(), lr=0.001, window_size=5000)
 # optimizer = ZENITH_AdamW(model.parameters(), lr=0.001, window_size=5000)
 ```
+
+PyTorch defaults:
 
 | Optimizer | Default initial LR | Default weight decay | Native update rule |
 | --- | --- | --- | --- |
@@ -75,6 +70,52 @@ the reference experiments; it differs from native SGD's default of `0.001`.
 Adam and AdamW retain `betas=(0.9, 0.999)`, `eps=1e-8`, and `amsgrad=False`.
 SGD retains zero momentum by default. Supported native settings such as
 momentum, weight decay, AMSGrad and `foreach` can be passed normally.
+
+### TensorFlow / Keras
+
+```python
+import tensorflow as tf
+from zenith.tensorflow import ZENITH_SGD
+
+optimizer = ZENITH_SGD(learning_rate=0.1, window_size=5000)
+model.compile(
+    optimizer=optimizer,
+    loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+    metrics=["accuracy"],
+    jit_compile=False,
+)
+model.fit(train_dataset, epochs=50)
+```
+
+The other variants use the same Keras interface:
+
+```python
+from zenith.tensorflow import ZENITH_Adam, ZENITH_AdamW
+
+# Choose one optimizer for your model.
+optimizer = ZENITH_Adam(learning_rate=0.001, window_size=5000)
+# optimizer = ZENITH_AdamW(learning_rate=0.001, window_size=5000)
+```
+
+Custom `GradientTape` loops work with the normal `apply_gradients` interface.
+The Keras parameter is `learning_rate`; PyTorch uses `lr`. These classes
+inherit native Keras SGD, Adam and AdamW; native update rules are retained.
+The `zenith.tensorflow` imports do not load or require PyTorch.
+
+TensorFlow / Keras defaults:
+
+| Optimizer | Default initial LR | Native default epsilon | Native default weight decay |
+| --- | --- | --- | --- |
+| `ZENITH_SGD` | `0.1` | — | `None` |
+| `ZENITH_Adam` | `0.001` | `1e-7` | `None` |
+| `ZENITH_AdamW` | `0.001` | `1e-7` | `0.004` |
+
+All variants default to `window_size=5000`. SGD's initial LR of `0.1` matches
+the reference experiments. Other defaults are native Keras defaults. Keras
+and PyTorch differ in Adam epsilon conventions, SGD momentum semantics when
+LR changes, and weight-decay handling. In particular, Keras's optional
+`weight_decay` is decoupled. Same-named settings do not imply
+bitwise-equivalent training across frameworks.
 
 ## How the schedule works
 
@@ -95,7 +136,7 @@ is at most `1e-8`, the initial LR is retained. There is no patience, additional
 smoothing, LR floor or finite-threshold gradient clipping. A later rise in the
 rolling mean can raise the LR again, up to the group's initial LR.
 
-The implementations preserve the reference norm computation
+The PyTorch implementation preserves the reference norm computation
 (`clip_grad_norm_(..., max_norm=float('inf')).item()`), running-sum arithmetic
 and update order. Adam's moments and AdamW's decoupled decay are handled by
 PyTorch; ZENITH uses raw gradient norms, not preconditioned updates.
@@ -105,13 +146,13 @@ Only parameters owned by the optimizer contribute to the norm. Call `step()`
 once per actual update when accumulating gradients; window size counts updates,
 not examples or epochs.
 
-### Logging
+### PyTorch logging
 
 After `step()`, `optimizer.last_grad_norm` exposes the norm already computed,
 and `optimizer.param_groups[0]['lr']` is the LR for the next update. Capture
 that group LR **before** `step()` if you want to log the LR actually used.
 
-### Checkpoints
+### PyTorch checkpoints
 
 Use the ordinary optimizer state-dict interface:
 
@@ -132,7 +173,7 @@ running sum, maximum and step count. The saved window size overrides the
 constructor's window size. Full stochastic-training reproducibility also
 requires restoring the surrounding model/data RNG state and training position.
 
-### Supported execution modes
+### PyTorch execution modes
 
 Use dense gradients and scalar Python learning rates. Fused and differentiable
 optimizer modes and CUDA graph capture are unsupported. Adam/AdamW reject
@@ -145,37 +186,7 @@ The window requires O(window_size) scalar storage and O(1) bookkeeping per
 update. The norm reduction and scalar GPU synchronization remain part of the
 implementation; no zero-overhead or speedup claim is made for this package.
 
-## TensorFlow / Keras
-
-```python
-import tensorflow as tf
-from zenith.tensorflow import ZENITH_SGD, ZENITH_Adam, ZENITH_AdamW
-
-optimizer = ZENITH_SGD(learning_rate=0.1, window_size=5000)
-model.compile(
-    optimizer=optimizer,
-    loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
-    metrics=["accuracy"],
-    jit_compile=False,
-)
-model.fit(train_dataset, epochs=50)
-```
-
-Custom `GradientTape` loops work with the normal `apply_gradients` interface.
-Use the Keras name `learning_rate`, rather than PyTorch's `lr`. These classes
-inherit native Keras SGD, Adam and AdamW; native update rules are retained.
-
-| TensorFlow optimizer | Initial LR | Native default epsilon | Native default weight decay |
-| --- | --- | --- | --- |
-| `ZENITH_SGD` | `0.1` | — | `None` |
-| `ZENITH_Adam` | `0.001` | `1e-7` | `None` |
-| `ZENITH_AdamW` | `0.001` | `1e-7` | `0.004` |
-
-SGD's initial LR of 0.1 intentionally matches the reference. Other defaults
-are native Keras defaults. Keras and PyTorch differ in Adam epsilon conventions,
-SGD momentum semantics when LR changes, and weight-decay handling. In particular,
-Keras's optional `weight_decay` is decoupled. Same-named settings do not imply
-bitwise-equivalent training across frameworks.
+## TensorFlow / Keras details
 
 The TensorFlow schedule uses tracked float64 optimizer variables and a bounded
 ring buffer with a single-entry resource scatter. It works in eager mode,
@@ -205,6 +216,21 @@ measured after unscaling and before explicitly requested native clipping.
 Use `jit_compile=False`; XLA compilation is not part of the validated interface.
 
 ## Examples
+
+### Notebook setup
+
+From the cloned repository, install the dependencies for your framework:
+
+```bash
+python -m pip install '.[pytorch,examples]'
+# For TensorFlow instead:
+# python -m pip install '.[tensorflow-examples]'
+```
+
+For an editable installation, add `-e` to the command. Changes to the local
+optimizer code will then take effect without reinstalling.
+
+### PyTorch notebooks
 
 The PyTorch notebooks [MNIST](examples/MNIST.ipynb) and [CIFAR-10](examples/CIFAR10.ipynb)
 show how to choose any of the three optimizers. They use a small demonstration
