@@ -99,9 +99,6 @@ The `zenith.tensorflow` imports do not load or require PyTorch.
 ## 📓 Examples
 
 These notebooks train the reference models from scratch with **ZENITH_SGD**.
-The new MNIST, CIFAR-100, and Food-101 runs are in progress. Their saved outputs
-will be added after the full runs finish; CIFAR-10 already includes completed output.
-
 They include saved outputs and separate plots of gradient norm, learning rate,
 loss, and accuracy. You can read the results or run the cells one at a time.
 
