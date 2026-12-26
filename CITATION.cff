@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use ZENITH, please cite the accompanying paper listed in the README."
+message: "If you use ZENITH in your research, please cite the paper below."
 type: software
 title: "ZENITH: An Algorithm for Automated Learning Rate Adaptation"
 authors:
@@ -8,3 +8,16 @@ authors:
 version: 0.2.0
 repository-code: "https://github.com/DhruboSaha/ZENITH"
 license: MIT
+preferred-citation:
+  type: article
+  title: "ZENITH: Automated Gradient Norm Informed Stochastic Optimization"
+  authors:
+    - family-names: Saha
+      given-names: Dhrubo
+  year: 2026
+  journal: "arXiv"
+  doi: "10.48550/arXiv.2601.15212"
+  url: "https://arxiv.org/abs/2601.15212"
+  identifiers:
+    - type: other
+      value: "arXiv:2601.15212"

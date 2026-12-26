@@ -102,12 +102,12 @@ These notebooks train the reference models from scratch with **ZENITH_SGD**.
 They include saved outputs and separate plots of gradient norm, learning rate,
 loss, and accuracy. You can read the results or run the cells one at a time.
 
-| Dataset | Model | Epochs | PyTorch | TensorFlow / Keras |
-| --- | --- | ---: | --- | --- |
-| MNIST | EfficientNetB0 | 50 | [Notebook](examples/MNIST_PyTorch.ipynb) | [Notebook](examples/MNIST_TensorFlow.ipynb) |
-| CIFAR-10 | VGG19 | 200 | [Notebook](examples/CIFAR10_PyTorch.ipynb) | [Notebook](examples/CIFAR10_TensorFlow.ipynb) |
-| CIFAR-100 | ResNet50 | 125 | [Notebook](examples/CIFAR100_PyTorch.ipynb) | [Notebook](examples/CIFAR100_TensorFlow.ipynb) |
-| Food-101 | DLA | 125 | [Notebook](examples/Food101_PyTorch.ipynb) | [Notebook](examples/Food101_TensorFlow.ipynb) |
+| Dataset | Model | PyTorch | TensorFlow / Keras |
+| --- | --- | --- | --- |
+| MNIST | EfficientNetB0 | [Notebook](examples/MNIST_PyTorch.ipynb) | [Notebook](examples/MNIST_TensorFlow.ipynb) |
+| CIFAR-10 | VGG19 | [Notebook](examples/CIFAR10_PyTorch.ipynb) | [Notebook](examples/CIFAR10_TensorFlow.ipynb) |
+| CIFAR-100 | ResNet50 | [Notebook](examples/CIFAR100_PyTorch.ipynb) | [Notebook](examples/CIFAR100_TensorFlow.ipynb) |
+| Food-101 | DLA | [Notebook](examples/Food101_PyTorch.ipynb) | [Notebook](examples/Food101_TensorFlow.ipynb) |
 
 All examples use an initial LR of `0.1`, a window size of `5000`, and batch
 size `128`, with the remaining SGD parameters at their defaults. CIFAR-10 uses
@@ -136,14 +136,18 @@ new directory under `runs/`.
 
 ## 📝 Citation
 
-If you use ZENITH in your research, please cite:
+If you use ZENITH in your research, please cite the [paper](https://arxiv.org/abs/2601.15212):
 
 ```bibtex
-@inproceedings{saha2027zenith,
-  title     = {ZENITH: An Algorithm for Automated Learning Rate Adaptation},
-  author    = {Saha, Dhrubo},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
+@misc{saha2026zenith,
+  title         = {{ZENITH}: Automated Gradient Norm Informed Stochastic Optimization},
+  author        = {Saha, Dhrubo},
+  year          = {2026},
+  eprint        = {2601.15212},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2601.15212},
+  url           = {https://arxiv.org/abs/2601.15212}
 }
 ```
 
