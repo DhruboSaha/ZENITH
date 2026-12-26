@@ -118,9 +118,6 @@ and training loop. Training uses the full official training split, and the
 full labeled evaluation split is evaluated after each epoch: the validation
 split for Tiny ImageNet, and the test split for the other datasets.
 
-The Tiny ImageNet runs are queued or in progress. Their saved outputs will be
-added after both full 70-epoch runs finish.
-
 ### 🛠️ Notebook setup
 
 From the cloned repository, install the dependencies for your framework:
