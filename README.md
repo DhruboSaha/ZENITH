@@ -20,8 +20,8 @@ ZENITH is available for SGD, Adam, and AdamW in PyTorch and TensorFlow/Keras. Re
 <p align="center">
   <a href="https://dhrubosaha.github.io/ZENITH/website/?v=qk60-v2">
     <picture>
-      <source srcset="website/assets/overview-720p30.webp" type="image/webp">
-      <img src="website/assets/overview-540p15.gif" alt="ZENITH gradient norm and learning rate across six datasets. Open the interactive videos." width="840">
+      <source srcset="website/assets/overview-four-720p30.webp" type="image/webp">
+      <img src="website/assets/overview-four-540p15.gif" alt="ZENITH gradient norm and learning rate across ImageNet-100, CIFAR-100, CIFAR-10, and MNIST. Open the interactive videos." width="840">
     </picture>
   </a>
   <br>
