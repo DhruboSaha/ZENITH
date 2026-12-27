@@ -62,7 +62,7 @@
 
     <section class="paper-section results-section" id="results" aria-labelledby="results-title">
       <h2 id="results-title">Results</h2>
-      <p class="section-intro">ZENITH achieves higher test accuracy in less wall-clock time than the baselines on MNIST, CIFAR-10, and CIFAR-100. Across all six benchmarks, no baseline outperforms ZENITH on both accuracy and training time.</p>
+      <p class="section-intro">ZENITH achieves higher model accuracy in less wall-clock time than baselines. ZENITH is the only automatic scheduler that achieves higher test accuracy than vanilla SGD, while requiring only 54% of the training time.</p>
       <figure class="results-figure">
         <a href="assets/figures/figure2.png" aria-label="Open Figure 2 at full resolution"><img src="assets/figures/figure2.png" width="2535" height="1950" loading="lazy" alt="Figure 2: Training loss and test accuracy against wall-clock time on MNIST, CIFAR-10, CIFAR-100, Food-101, Tiny ImageNet, and ImageNet-100, comparing ZENITH with baseline methods."></a>
         <figcaption>Training loss and test accuracy versus wall-clock time across six image classification experiments (Figure 2). Training loss magnitudes are scaled by a factor of 10 or 100 for visual clarity.</figcaption>
@@ -86,12 +86,12 @@
           <div class="advantage-card zenith-card"><span class="advantage-number" aria-hidden="true">3</span><div><span class="comparison-side">ZENITH</span><h3>Negligible space overhead</h3></div></div>
         </li>
         <li class="advantage-pair">
-          <div class="advantage-card baseline-card"><span class="advantage-number" aria-hidden="true">4</span><div><span class="comparison-side">Baselines</span><h3>Incompatible with regularization</h3></div></div>
-          <div class="advantage-card zenith-card"><span class="advantage-number" aria-hidden="true">4</span><div><span class="comparison-side">ZENITH</span><h3>Compatible with regularization</h3></div></div>
+          <div class="advantage-card baseline-card"><span class="advantage-number" aria-hidden="true">4</span><div><span class="comparison-side">Baselines</span><h3>Sensitive to parameters</h3></div></div>
+          <div class="advantage-card zenith-card"><span class="advantage-number" aria-hidden="true">4</span><div><span class="comparison-side">ZENITH</span><h3>Insensitive to parameters</h3></div></div>
         </li>
         <li class="advantage-pair">
-          <div class="advantage-card baseline-card"><span class="advantage-number" aria-hidden="true">5</span><div><span class="comparison-side">Baselines</span><h3>Sensitive to parameters</h3></div></div>
-          <div class="advantage-card zenith-card"><span class="advantage-number" aria-hidden="true">5</span><div><span class="comparison-side">ZENITH</span><h3>Insensitive to parameters</h3></div></div>
+          <div class="advantage-card baseline-card"><span class="advantage-number" aria-hidden="true">5</span><div><span class="comparison-side">Baselines</span><h3>Incompatible with regularization</h3></div></div>
+          <div class="advantage-card zenith-card"><span class="advantage-number" aria-hidden="true">5</span><div><span class="comparison-side">ZENITH</span><h3>Compatible with regularization</h3></div></div>
         </li>
       </ol>
     </section>
