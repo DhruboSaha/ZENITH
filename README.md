@@ -1,8 +1,8 @@
 <h1 align="center">
-  ZENITH: An Algorithm for Automatic Learning Rate Scheduling
+  <strong>ZENITH:</strong> An Algorithm for Automated Learning Rate Adaptation
 </h1>
 
-<h3 align="center"><em>AAAI 2027</em></h3>
+<h2 align="center"><em>AAAI 2027</em></h2>
 <h3 align="center">Dhrubo Saha</h3>
 
 <p align="center">
