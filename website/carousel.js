@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const ASSET_VERSION = "qk60-v2";
   const slides = [
     { name: "ImageNet-100", file: "ImageNet100" },
     { name: "CIFAR-10", file: "CIFAR10" },
@@ -42,8 +43,8 @@
     video.pause();
     start.hidden = true;
     error.hidden = true;
-    video.poster = `assets/posters/${slide.file}.png`;
-    video.src = `assets/videos/${slide.file}.mp4`;
+    video.poster = `assets/posters/${slide.file}.png?v=${ASSET_VERSION}`;
+    video.src = `assets/videos/${slide.file}.mp4?v=${ASSET_VERSION}`;
     video.setAttribute("aria-label", `${slide.name} training animation`);
     openVideo.href = video.getAttribute("src");
     previous.setAttribute("aria-label", `Previous video: ${slides[wrap(index - 1)].name}`);

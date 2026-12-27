@@ -18,11 +18,14 @@ ZENITH automatically adjusts the learning rate during training to achieve strong
 ZENITH is available for SGD, Adam, and AdamW in PyTorch and TensorFlow/Keras. Replace your standard optimizer with its ZENITH counterpart (e.g., ZENITH_SGD instead of SGD) and keep your usual training loop. If you use ZENITH, you do not need a separate learning rate schedule because ZENITH will take care of it automatically.
 
 <p align="center">
-  <a href="https://dhrubosaha.github.io/ZENITH/website/">
-    <img src="website/assets/overview.gif" alt="ZENITH gradient norm and learning rate across six datasets. Open the interactive videos." width="840">
+  <a href="https://dhrubosaha.github.io/ZENITH/website/?v=qk60-v2">
+    <picture>
+      <source srcset="website/assets/overview-720p30.webp" type="image/webp">
+      <img src="website/assets/overview-540p15.gif" alt="ZENITH gradient norm and learning rate across six datasets. Open the interactive videos." width="840">
+    </picture>
   </a>
   <br>
-  <a href="https://dhrubosaha.github.io/ZENITH/website/">Open the interactive videos ↗</a>
+  <a href="https://dhrubosaha.github.io/ZENITH/website/?v=qk60-v2">Open the interactive videos ↗</a>
 </p>
 
 ## 📦 Installation
