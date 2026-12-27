@@ -118,9 +118,6 @@ and training loop. Training uses the full official training split, and the
 full labeled evaluation split is evaluated after each epoch: the validation
 split for ImageNet-100, and the test split for the other datasets.
 
-The ImageNet-100 runs are being prepared and queued. Saved outputs will be added
-after both full 100-epoch runs finish.
-
 ### 🛠️ Notebook setup
 
 From the cloned repository, install the dependencies for your framework:
