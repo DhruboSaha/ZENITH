@@ -109,14 +109,16 @@ loss, and accuracy. You can read the results or run the cells one at a time.
 | CIFAR-100 | ResNet50 | [Notebook](examples/CIFAR100_PyTorch.ipynb) | [Notebook](examples/CIFAR100_TensorFlow.ipynb) |
 | Food-101 | DLA | [Notebook](examples/Food101_PyTorch.ipynb) | [Notebook](examples/Food101_TensorFlow.ipynb) |
 | Tiny ImageNet | GoogLeNet (Inception) | [Notebook](examples/TinyImageNet_PyTorch.ipynb) | [Notebook](examples/TinyImageNet_TensorFlow.ipynb) |
+| ImageNet-100 | DenseNet121 | [Notebook](examples/ImageNet100_PyTorch.ipynb) | [Notebook](examples/ImageNet100_TensorFlow.ipynb) |
 
 All examples use an initial LR of `0.1`, a window size of `5000`, and batch
 size `128`, with the remaining SGD parameters at their defaults. CIFAR-10 uses
-seed `44`; MNIST, CIFAR-100, Food-101, and Tiny ImageNet use seed `42`, following their reference
-experiments. Each notebook defines its model, data preparation, optimizer,
-and training loop. Training uses the full official training split, and the
-full labeled evaluation split is evaluated after each epoch: the validation
-split for Tiny ImageNet, and the test split for the other datasets.
+seed `44`; MNIST, CIFAR-100, Food-101, Tiny ImageNet, and ImageNet-100 use seed `42`,
+following their reference experiments. Each notebook defines its model, data
+preparation, optimizer, and training loop. Training uses the full official
+training split, and the full labeled evaluation split is evaluated after each
+epoch: the validation split for Tiny ImageNet and ImageNet-100, and the test
+split for the other datasets.
 
 ### 🛠️ Notebook setup
 
@@ -135,6 +137,10 @@ Select the installed Python environment as the Jupyter kernel, then run the
 cells from top to bottom. A GPU is recommended for the full training runs.
 Each run saves CSV metrics, figures, and a model/optimizer checkpoint to a
 new directory under `runs/`.
+
+For ImageNet-100, place your `ImageNet100.zip` in `data/` or set `DATASET_DIR`
+to an extracted directory in the notebook. The reference uses 100 classes,
+130,000 training images, and 5,000 validation images.
 
 ## 📝 Citation
 
