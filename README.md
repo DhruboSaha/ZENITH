@@ -118,7 +118,8 @@ following their reference experiments. Each notebook defines its model, data
 preparation, optimizer, and training loop. Training uses the full official
 training split, and the full labeled evaluation split is evaluated after each
 epoch: the validation split for Tiny ImageNet and ImageNet-100, and the test
-split for the other datasets.
+split for the other datasets. These example notebooks are cleaned versions of the experimental notebooks from the main paper. 
+
 
 ### 🛠️ Notebook setup
 
