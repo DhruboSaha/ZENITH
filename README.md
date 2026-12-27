@@ -22,14 +22,14 @@ ZENITH is available for SGD, Adam, and AdamW in PyTorch and TensorFlow/Keras. Re
 ZENITH tracks the gradient magnitude, called the gradient norm, during training. As the gradient norm decreases, ZENITH uses this signal to lower the learning rate, as shown below.
 
 <p align="center">
-  <a href="https://dhrubosaha.github.io/ZENITH/website/?v=project-v4">
+  <a href="https://dhrubosaha.github.io/ZENITH/website/?v=project-v5">
     <picture>
       <source srcset="website/assets/overview-four-720p30.webp" type="image/webp">
       <img src="website/assets/overview-four-540p15.gif" alt="ZENITH gradient norm and learning rate across ImageNet-100, CIFAR-100, CIFAR-10, and MNIST. Open the interactive videos." width="840">
     </picture>
   </a>
   <br>
-  <a href="https://dhrubosaha.github.io/ZENITH/website/?v=project-v4">Open the interactive videos ↗</a>
+  <a href="https://dhrubosaha.github.io/ZENITH/website/?v=project-v5">Open the interactive videos ↗</a>
 </p>
 
 ## 📦 Installation

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ZENITH automatically adapts the learning rate using gradient norms. Explore the paper, interactive training visualizations, and results.">
   <title>ZENITH: An Algorithm for Automated Learning Rate Adaptation</title>
-  <link rel="stylesheet" href="style.css?v=project-v4">
+  <link rel="stylesheet" href="style.css?v=project-v5">
   <script src="carousel.js?v=project-v3" defer></script>
 </head>
 <body>
@@ -59,11 +59,32 @@
       <noscript><p>Use the video controls to play ImageNet-100. Enable JavaScript to switch datasets automatically or use the arrows.</p></noscript>
     </section>
 
-    <section class="paper-section abstract-section" id="abstract" aria-labelledby="abstract-title">
-      <div class="text-container">
-        <h2 id="abstract-title">Abstract</h2>
-        <p>Training deep learning models requires manual oversight or tuning of the learning rate (LR) schedule. While existing adaptive schedulers dynamically adjust the LR, they suffer from high computational and memory overhead, incompatibility with regularization, and suboptimal LR trajectories. To address these limitations, we introduce the ZENITH scheduler, which adapts the LR using the temporal evolution of gradient signals. Theoretical and empirical analyses show that it is guaranteed to converge and is inclined toward flatter minima with better generalization. Across six CNN architectures and six benchmarks for image classification, the R-CNN family for detection and segmentation, and MLPs for tabular regression, experiments demonstrate that ZENITH achieves better model performance in less wall-clock time than existing methods.</p>
-      </div>
+    <section class="paper-section advantages-section" id="advantages" aria-labelledby="advantages-title">
+      <h2 id="advantages-title">Advantages over Baselines</h2>
+      <p class="section-intro">ZENITH has numerous advantages over baselines.</p>
+      <div class="comparison-headings" aria-hidden="true"><h3>Baselines</h3><h3>ZENITH</h3></div>
+      <ol class="advantages-list" aria-label="Baselines and ZENITH comparison">
+        <li class="advantage-pair">
+          <div class="advantage-card baseline-card"><span class="advantage-number" aria-hidden="true">1</span><div><span class="comparison-side">Baselines</span><p class="advantage-label">Model performance</p><h3>Poor model performance</h3></div></div>
+          <div class="advantage-card zenith-card"><span class="advantage-number" aria-hidden="true">1</span><div><span class="comparison-side">ZENITH</span><p class="advantage-label">Model performance</p><h3>Strong model performance</h3></div></div>
+        </li>
+        <li class="advantage-pair">
+          <div class="advantage-card baseline-card"><span class="advantage-number" aria-hidden="true">2</span><div><span class="comparison-side">Baselines</span><p class="advantage-label">Convergence time</p><h3>Long convergence time</h3></div></div>
+          <div class="advantage-card zenith-card"><span class="advantage-number" aria-hidden="true">2</span><div><span class="comparison-side">ZENITH</span><p class="advantage-label">Convergence time</p><h3>Short convergence time</h3></div></div>
+        </li>
+        <li class="advantage-pair">
+          <div class="advantage-card baseline-card"><span class="advantage-number" aria-hidden="true">3</span><div><span class="comparison-side">Baselines</span><p class="advantage-label">Space overhead</p><h3>Large space overhead</h3></div></div>
+          <div class="advantage-card zenith-card"><span class="advantage-number" aria-hidden="true">3</span><div><span class="comparison-side">ZENITH</span><p class="advantage-label">Space overhead</p><h3>Negligible space overhead</h3></div></div>
+        </li>
+        <li class="advantage-pair">
+          <div class="advantage-card baseline-card"><span class="advantage-number" aria-hidden="true">4</span><div><span class="comparison-side">Baselines</span><p class="advantage-label">Parameter sensitivity</p><h3>Sensitive to parameters</h3></div></div>
+          <div class="advantage-card zenith-card"><span class="advantage-number" aria-hidden="true">4</span><div><span class="comparison-side">ZENITH</span><p class="advantage-label">Parameter sensitivity</p><h3>Insensitive to parameters</h3></div></div>
+        </li>
+        <li class="advantage-pair">
+          <div class="advantage-card baseline-card"><span class="advantage-number" aria-hidden="true">5</span><div><span class="comparison-side">Baselines</span><p class="advantage-label">Regularization</p><h3>Incompatible with regularization</h3></div></div>
+          <div class="advantage-card zenith-card"><span class="advantage-number" aria-hidden="true">5</span><div><span class="comparison-side">ZENITH</span><p class="advantage-label">Regularization</p><h3>Compatible with regularization</h3></div></div>
+        </li>
+      </ol>
     </section>
 
     <section class="paper-section results-section" id="results" aria-labelledby="results-title">
