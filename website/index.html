@@ -5,23 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ZENITH automatically adapts the learning rate using gradient norms. Explore the paper, interactive training visualizations, and results.">
   <title>ZENITH: An Algorithm for Automated Learning Rate Adaptation</title>
-  <link rel="stylesheet" href="style.css?v=project-v3">
+  <link rel="stylesheet" href="style.css?v=project-v4">
   <script src="carousel.js?v=project-v3" defer></script>
 </head>
 <body>
   <main>
     <header class="publication-header">
       <h1><strong>ZENITH:</strong> An Algorithm for Automated Learning Rate Adaptation</h1>
-      <p class="publication-author">Dhrubo Saha</p>
+      <p class="publication-author"><a href="https://dhrubosahaprofile.netlify.app/">Dhrubo Saha</a></p>
       <p class="publication-affiliation">Georgia Institute of Technology</p>
       <nav class="publication-links" aria-label="Project links">
-        <a href="assets/paper/zenith.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 11h6M9 15h6"/></svg><span>Paper</span></a>
+        <a href="https://arxiv.org/abs/2601.15212"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 11h6M9 15h6"/></svg><span>Paper</span></a>
         <a href="https://github.com/DhruboSaha/ZENITH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg><span>Code</span></a>
         <a href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h3v3H8zm5 0h3v3h-3zM8 12v3m5-3v3"/></svg><span>BibTeX</span></a>
       </nav>
+      <p class="tldr"><strong>TL;DR:</strong> Cosine annealing, step decay, and exponential decay require you to choose the training duration or decay rate in advance, often through hyperparameter tuning. In contrast, ZENITH automatically adapts the learning rate to achieve high performance in less time, with near-zero computational and memory overhead.</p>
     </header>
 
-    <section class="visualization" aria-label="Interactive training visualization">
+    <section class="visualization" aria-labelledby="how-it-works-title">
+      <h2 id="how-it-works-title">How It Works</h2>
       <figure class="carousel" aria-label="ZENITH training videos" aria-roledescription="carousel" tabindex="0">
         <div class="video-row">
           <button class="arrow" id="previous" type="button" aria-label="Previous video: Tiny ImageNet" title="Previous: Tiny ImageNet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>

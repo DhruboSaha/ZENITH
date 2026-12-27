@@ -29,4 +29,4 @@ MNIST ends at 22,500; its ticks are 5,000, 10,000, 15,000, and 20,000. CIFAR-100
 
 ## Paper content
 
-The page uses the supplied ZENITH manuscript for its title, abstract, and results. `assets/paper/zenith.pdf` is that manuscript; `assets/figures/figure2.png` is a high-resolution crop of Figure 2 from page 5. The BibTeX retains the canonical arXiv metadata so citations resolve to arXiv. The page has no build step or external runtime dependencies.
+The page uses the supplied ZENITH manuscript for its title, abstract, and results. The Paper button links to arXiv; `assets/paper/zenith.pdf` retains the supplied manuscript, and `assets/figures/figure2.png` is a high-resolution crop of Figure 2 from page 5. The BibTeX retains the canonical arXiv metadata so citations resolve to arXiv. The page has no build step or external runtime dependencies.
