@@ -3,57 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="See how ZENITH adjusts the learning rate across six training experiments.">
-  <title>ZENITH — Automatic Learning Rate Scheduling</title>
-  <link rel="stylesheet" href="style.css?v=qk60-v2">
-  <script src="carousel.js?v=qk60-v2" defer></script>
+  <meta name="description" content="ZENITH automatically adapts the learning rate using gradient norms. Explore the paper, interactive training visualizations, and results.">
+  <title>ZENITH: An Algorithm for Automated Learning Rate Adaptation</title>
+  <link rel="stylesheet" href="style.css?v=project-v3">
+  <script src="carousel.js?v=project-v3" defer></script>
 </head>
 <body>
   <main>
-    <header>
-      <h1>ZENITH: An Algorithm for Automatic Learning Rate Scheduling</h1>
-      <p class="conference">AAAI 2027</p>
-      <p class="author">Dhrubo Saha</p>
-      <nav class="project-links" aria-label="Project links">
-        <a href="https://arxiv.org/abs/2601.15212">arXiv: 2601.15212</a>
-        <a href="https://github.com/DhruboSaha/ZENITH">GitHub</a>
+    <header class="publication-header">
+      <h1><strong>ZENITH:</strong> An Algorithm for Automated Learning Rate Adaptation</h1>
+      <p class="publication-author">Dhrubo Saha</p>
+      <p class="publication-affiliation">Georgia Institute of Technology</p>
+      <nav class="publication-links" aria-label="Project links">
+        <a href="assets/paper/zenith.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 11h6M9 15h6"/></svg><span>Paper</span></a>
+        <a href="https://github.com/DhruboSaha/ZENITH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg><span>Code</span></a>
+        <a href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h3v3H8zm5 0h3v3h-3zM8 12v3m5-3v3"/></svg><span>BibTeX</span></a>
       </nav>
     </header>
 
-    <section id="overview" aria-labelledby="overview-title">
-      <h2 id="overview-title">📖 Overview</h2>
-      <p>ZENITH automatically adjusts the learning rate during training to achieve strong performance in less time. You do not need to manually design a learning-rate schedule using step decay, cosine annealing, or other methods.</p>
-      <p>ZENITH is available for SGD, Adam, and AdamW in PyTorch and TensorFlow/Keras. Replace your standard optimizer with its ZENITH counterpart (e.g., ZENITH_SGD instead of SGD) and keep your usual training loop. If you use ZENITH, you do not need a separate learning rate schedule because ZENITH will take care of it automatically.</p>
-
+    <section class="visualization" aria-label="Interactive training visualization">
       <figure class="carousel" aria-label="ZENITH training videos" aria-roledescription="carousel" tabindex="0">
         <div class="video-row">
-          <button class="arrow" id="previous" type="button" aria-label="Previous video: Tiny ImageNet" title="Previous: Tiny ImageNet">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-          </button>
-          <div class="video-frame">
-            <video id="training-video" src="assets/videos/ImageNet100.mp4?v=qk60-v2" controls autoplay muted playsinline preload="auto" poster="assets/posters/ImageNet100.png?v=qk60-v2" aria-label="ImageNet-100 training animation">
-              Your browser does not support embedded video. <a href="assets/videos/ImageNet100.mp4?v=qk60-v2">Open the ImageNet-100 video.</a>
-            </video>
-            <button id="start-playback" class="start-playback" type="button" hidden>Play videos</button>
+          <button class="arrow" id="previous" type="button" aria-label="Previous video: Tiny ImageNet" title="Previous: Tiny ImageNet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="media-player" id="media-player">
+            <div class="video-frame">
+              <video id="training-video" src="assets/videos/ImageNet100.mp4?v=qk60-v2" controls autoplay muted playsinline preload="auto" poster="assets/posters/ImageNet100.png?v=qk60-v2" aria-label="ImageNet-100 training animation">
+                Your browser does not support embedded video. <a href="assets/videos/ImageNet100.mp4?v=qk60-v2">Open the ImageNet-100 video.</a>
+              </video>
+              <button id="fullscreen" class="icon-button fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+              <button id="start-playback" class="start-playback" type="button" hidden>Play videos</button>
+            </div>
+            <div class="playback-controls" id="playback-controls" hidden>
+              <button id="play-pause" class="icon-button" type="button" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg></button>
+              <button id="restart" class="icon-button" type="button" aria-label="Restart video" title="Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 8 12l11 7z"/></svg></button>
+              <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Video position" aria-valuetext="0:00 of 0:11">
+              <span id="video-time" class="video-time">0:00 / 0:11</span>
+            </div>
           </div>
-          <button class="arrow" id="next" type="button" aria-label="Next video: CIFAR-10" title="Next: CIFAR-10">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-          </button>
+          <button class="arrow" id="next" type="button" aria-label="Next video: CIFAR-10" title="Next: CIFAR-10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
         <figcaption>
-          <nav class="dataset-list" aria-label="Choose a dataset">
-            <button type="button" data-index="0" aria-current="true">ImageNet-100</button>
-            <button type="button" data-index="1">CIFAR-10</button>
-            <button type="button" data-index="2">CIFAR-100</button>
-            <button type="button" data-index="3">MNIST</button>
-            <button type="button" data-index="4">Food-101</button>
-            <button type="button" data-index="5">Tiny ImageNet</button>
-          </nav>
+          <nav class="thumbnail-strip" aria-label="Choose a dataset"><button class="thumbnail" type="button" data-index="0" aria-pressed="true" aria-label="Show ImageNet-100"><img src="assets/thumbnails/ImageNet100.webp" width="320" height="180" alt=""><span>ImageNet-100</span></button>
+<button class="thumbnail" type="button" data-index="1" aria-pressed="false" aria-label="Show CIFAR-10"><img src="assets/thumbnails/CIFAR10.webp" width="320" height="180" alt=""><span>CIFAR-10</span></button>
+<button class="thumbnail" type="button" data-index="2" aria-pressed="false" aria-label="Show CIFAR-100"><img src="assets/thumbnails/CIFAR100.webp" width="320" height="180" alt=""><span>CIFAR-100</span></button>
+<button class="thumbnail" type="button" data-index="3" aria-pressed="false" aria-label="Show MNIST"><img src="assets/thumbnails/MNIST.webp" width="320" height="180" alt=""><span>MNIST</span></button>
+<button class="thumbnail" type="button" data-index="4" aria-pressed="false" aria-label="Show Food-101"><img src="assets/thumbnails/Food101.webp" width="320" height="180" alt=""><span>Food-101</span></button>
+<button class="thumbnail" type="button" data-index="5" aria-pressed="false" aria-label="Show Tiny ImageNet"><img src="assets/thumbnails/TinyImageNet.webp" width="320" height="180" alt=""><span>Tiny ImageNet</span></button></nav>
           <p id="video-status" class="sr-only" aria-live="polite" aria-atomic="true">ImageNet-100, video 1 of 6.</p>
           <p id="video-error" class="video-error" role="status" hidden>This video could not load. Try another dataset or <a id="open-video" href="assets/videos/ImageNet100.mp4?v=qk60-v2">open the video directly</a>.</p>
         </figcaption>
       </figure>
+      <p class="teaser-caption">ZENITH tracks the gradient magnitude, called the gradient norm, during training. As the gradient norm decreases, ZENITH uses this signal to lower the learning rate, as shown above.</p>
       <noscript><p>Use the video controls to play ImageNet-100. Enable JavaScript to switch datasets automatically or use the arrows.</p></noscript>
+    </section>
+
+    <section class="paper-section abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="text-container">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Training deep learning models requires manual oversight or tuning of the learning rate (LR) schedule. While existing adaptive schedulers dynamically adjust the LR, they suffer from high computational and memory overhead, incompatibility with regularization, and suboptimal LR trajectories. To address these limitations, we introduce the ZENITH scheduler, which adapts the LR using the temporal evolution of gradient signals. Theoretical and empirical analyses show that it is guaranteed to converge and is inclined toward flatter minima with better generalization. Across six CNN architectures and six benchmarks for image classification, the R-CNN family for detection and segmentation, and MLPs for tabular regression, experiments demonstrate that ZENITH achieves better model performance in less wall-clock time than existing methods.</p>
+      </div>
+    </section>
+
+    <section class="paper-section results-section" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <p class="section-intro">ZENITH achieves higher test accuracy in less wall-clock time than the baselines on MNIST, CIFAR-10, and CIFAR-100. Across all six benchmarks, no baseline outperforms ZENITH on both accuracy and training time.</p>
+      <figure class="results-figure">
+        <a href="assets/figures/figure2.png" aria-label="Open Figure 2 at full resolution"><img src="assets/figures/figure2.png" width="2535" height="1950" loading="lazy" alt="Figure 2: Training loss and test accuracy against wall-clock time on MNIST, CIFAR-10, CIFAR-100, Food-101, Tiny ImageNet, and ImageNet-100, comparing ZENITH with baseline methods."></a>
+        <figcaption>Training loss and test accuracy versus wall-clock time across six image classification experiments (Figure 2). Training loss magnitudes are scaled by a factor of 10 or 100 for visual clarity.</figcaption>
+      </figure>
+    </section>
+
+    <section class="paper-section citation-section" id="bibtex" aria-labelledby="bibtex-title">
+      <div class="text-container">
+        <div class="citation-heading"><h2 id="bibtex-title">BibTeX</h2><button id="copy-bibtex" type="button" hidden>Copy</button></div>
+        <pre><code id="citation">@misc{saha2026zenith,
+  title         = {{ZENITH}: Automated Gradient Norm Informed Stochastic Optimization},
+  author        = {Saha, Dhrubo},
+  year          = {2026},
+  eprint        = {2601.15212},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2601.15212},
+  url           = {https://arxiv.org/abs/2601.15212}
+}</code></pre>
+        <p id="copy-status" class="sr-only" role="status"></p>
+      </div>
     </section>
   </main>
 </body>
