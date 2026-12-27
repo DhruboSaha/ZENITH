@@ -103,3 +103,13 @@ code { font-family: "SFMono-Regular", Consolas, monospace; }
  .comparison-side { position: static; display: block; width: auto; height: auto; clip-path: none; font-size: .8rem; font-weight: 700; margin-bottom: 4px; }
  .zenith-card .comparison-side { color: var(--blue); }
 }
+
+@media (hover: hover) and (pointer: fine) {
+ .advantage-card { transition: box-shadow .2s ease, border-color .2s ease; }
+ .advantage-card:hover { border-color: #b8c7d5; box-shadow: 0 10px 26px rgb(35 55 75 / 10%); }
+ .zenith-card:hover { border-color: #7ec5ef; box-shadow: 0 10px 26px rgb(22 138 203 / 13%); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+ .advantage-card { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+ .advantage-card:hover { transform: translateY(-3px) scale(1.015); }
+}

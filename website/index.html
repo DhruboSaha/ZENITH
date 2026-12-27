@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ZENITH automatically adapts the learning rate using gradient norms. Explore the paper, interactive training visualizations, and results.">
   <title>ZENITH: An Algorithm for Automated Learning Rate Adaptation</title>
-  <link rel="stylesheet" href="style.css?v=project-v5">
+  <link rel="stylesheet" href="style.css?v=project-v6">
   <script src="carousel.js?v=project-v3" defer></script>
 </head>
 <body>
@@ -59,6 +59,15 @@
       <noscript><p>Use the video controls to play ImageNet-100. Enable JavaScript to switch datasets automatically or use the arrows.</p></noscript>
     </section>
 
+    <section class="paper-section results-section" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <p class="section-intro">ZENITH achieves higher test accuracy in less wall-clock time than the baselines on MNIST, CIFAR-10, and CIFAR-100. Across all six benchmarks, no baseline outperforms ZENITH on both accuracy and training time.</p>
+      <figure class="results-figure">
+        <a href="assets/figures/figure2.png" aria-label="Open Figure 2 at full resolution"><img src="assets/figures/figure2.png" width="2535" height="1950" loading="lazy" alt="Figure 2: Training loss and test accuracy against wall-clock time on MNIST, CIFAR-10, CIFAR-100, Food-101, Tiny ImageNet, and ImageNet-100, comparing ZENITH with baseline methods."></a>
+        <figcaption>Training loss and test accuracy versus wall-clock time across six image classification experiments (Figure 2). Training loss magnitudes are scaled by a factor of 10 or 100 for visual clarity.</figcaption>
+      </figure>
+    </section>
+
     <section class="paper-section advantages-section" id="advantages" aria-labelledby="advantages-title">
       <h2 id="advantages-title">Advantages over Baselines</h2>
       <p class="section-intro">ZENITH has numerous advantages over baselines.</p>
@@ -89,15 +98,6 @@
           <div class="advantage-card zenith-card"><span class="advantage-number" aria-hidden="true">6</span><div><span class="comparison-side">ZENITH</span><p class="advantage-label">Scale invariance</p><h3>Insensitive to the scale of quantities</h3></div></div>
         </li>
       </ol>
-    </section>
-
-    <section class="paper-section results-section" id="results" aria-labelledby="results-title">
-      <h2 id="results-title">Results</h2>
-      <p class="section-intro">ZENITH achieves higher test accuracy in less wall-clock time than the baselines on MNIST, CIFAR-10, and CIFAR-100. Across all six benchmarks, no baseline outperforms ZENITH on both accuracy and training time.</p>
-      <figure class="results-figure">
-        <a href="assets/figures/figure2.png" aria-label="Open Figure 2 at full resolution"><img src="assets/figures/figure2.png" width="2535" height="1950" loading="lazy" alt="Figure 2: Training loss and test accuracy against wall-clock time on MNIST, CIFAR-10, CIFAR-100, Food-101, Tiny ImageNet, and ImageNet-100, comparing ZENITH with baseline methods."></a>
-        <figcaption>Training loss and test accuracy versus wall-clock time across six image classification experiments (Figure 2). Training loss magnitudes are scaled by a factor of 10 or 100 for visual clarity.</figcaption>
-      </figure>
     </section>
 
     <section class="paper-section citation-section" id="bibtex" aria-labelledby="bibtex-title">
