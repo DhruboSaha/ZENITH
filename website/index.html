@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ZENITH automatically adapts the learning rate using gradient norms. Explore the paper, interactive training visualizations, and results.">
   <title>ZENITH: An Algorithm for Automated Learning Rate Adaptation</title>
-  <link rel="stylesheet" href="style.css?v=project-v7">
+  <link rel="stylesheet" href="style.css?v=project-v8">
   <script src="carousel.js?v=project-v3" defer></script>
 </head>
 <body>
@@ -24,6 +24,7 @@
 
     <section class="visualization" aria-labelledby="how-it-works-title">
       <h2 id="how-it-works-title">How It Works</h2>
+      <p class="teaser-caption">ZENITH tracks the gradient magnitude, called the gradient norm, during training. As the gradient norm decreases, ZENITH uses this signal to lower the learning rate, as shown below.</p>
       <figure class="carousel" aria-label="ZENITH training videos" aria-roledescription="carousel" tabindex="0">
         <div class="video-row">
           <button class="arrow" id="previous" type="button" aria-label="Previous video: Tiny ImageNet" title="Previous: Tiny ImageNet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -45,17 +46,16 @@
           <button class="arrow" id="next" type="button" aria-label="Next video: CIFAR-10" title="Next: CIFAR-10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
         <figcaption>
-          <nav class="thumbnail-strip" aria-label="Choose a dataset"><button class="thumbnail" type="button" data-index="0" aria-pressed="true" aria-label="Show ImageNet-100"><img src="assets/thumbnails/ImageNet100.webp" width="320" height="180" alt=""><span>ImageNet-100</span></button>
-<button class="thumbnail" type="button" data-index="1" aria-pressed="false" aria-label="Show CIFAR-10"><img src="assets/thumbnails/CIFAR10.webp" width="320" height="180" alt=""><span>CIFAR-10</span></button>
-<button class="thumbnail" type="button" data-index="2" aria-pressed="false" aria-label="Show CIFAR-100"><img src="assets/thumbnails/CIFAR100.webp" width="320" height="180" alt=""><span>CIFAR-100</span></button>
-<button class="thumbnail" type="button" data-index="3" aria-pressed="false" aria-label="Show MNIST"><img src="assets/thumbnails/MNIST.webp" width="320" height="180" alt=""><span>MNIST</span></button>
-<button class="thumbnail" type="button" data-index="4" aria-pressed="false" aria-label="Show Food-101"><img src="assets/thumbnails/Food101.webp" width="320" height="180" alt=""><span>Food-101</span></button>
-<button class="thumbnail" type="button" data-index="5" aria-pressed="false" aria-label="Show Tiny ImageNet"><img src="assets/thumbnails/TinyImageNet.webp" width="320" height="180" alt=""><span>Tiny ImageNet</span></button></nav>
+          <nav class="thumbnail-strip" aria-label="Choose a dataset"><button class="thumbnail" type="button" data-index="0" aria-pressed="true" aria-label="Show ImageNet-100"><span>ImageNet-100</span></button>
+<button class="thumbnail" type="button" data-index="1" aria-pressed="false" aria-label="Show CIFAR-10"><span>CIFAR-10</span></button>
+<button class="thumbnail" type="button" data-index="2" aria-pressed="false" aria-label="Show CIFAR-100"><span>CIFAR-100</span></button>
+<button class="thumbnail" type="button" data-index="3" aria-pressed="false" aria-label="Show MNIST"><span>MNIST</span></button>
+<button class="thumbnail" type="button" data-index="4" aria-pressed="false" aria-label="Show Food-101"><span>Food-101</span></button>
+<button class="thumbnail" type="button" data-index="5" aria-pressed="false" aria-label="Show Tiny ImageNet"><span>Tiny ImageNet</span></button></nav>
           <p id="video-status" class="sr-only" aria-live="polite" aria-atomic="true">ImageNet-100, video 1 of 6.</p>
           <p id="video-error" class="video-error" role="status" hidden>This video could not load. Try another dataset or <a id="open-video" href="assets/videos/ImageNet100.mp4?v=qk60-v2">open the video directly</a>.</p>
         </figcaption>
       </figure>
-      <p class="teaser-caption">ZENITH tracks the gradient magnitude, called the gradient norm, during training. As the gradient norm decreases, ZENITH uses this signal to lower the learning rate, as shown above.</p>
       <noscript><p>Use the video controls to play ImageNet-100. Enable JavaScript to switch datasets automatically or use the arrows.</p></noscript>
     </section>
 

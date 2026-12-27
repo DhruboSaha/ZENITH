@@ -9,7 +9,7 @@
   <a href="https://arxiv.org/abs/2601.15212">
     <img src="https://img.shields.io/badge/arXiv-2601.15212-b31b1b" alt="arXiv: 2601.15212">
   </a>
-  <a href="https://dhrubosaha.github.io/ZENITH/website/?v=project-v7">
+  <a href="https://dhrubosaha.github.io/ZENITH/website/?v=project-v8">
     <img src="https://img.shields.io/badge/Website-ZENITH-168acb" alt="ZENITH website">
   </a>
 </p>
