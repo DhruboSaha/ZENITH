@@ -2,7 +2,7 @@
 
 Open `index.html` directly in a browser to use the carousel locally. All videos, posters, styles and scripts are local; no build, Python packages or CDN are needed. You can also serve the repository root with `python3 -m http.server 8000` and open `http://localhost:8000/website/`.
 
-The carousel advances when a video ends, in this circular order: ImageNet-100 → CIFAR-10 → CIFAR-100 → MNIST → Food-101 → Tiny ImageNet → ImageNet-100. The arrows, dataset buttons and left/right keyboard shortcuts allow manual navigation. Custom controls support pausing, restarting, seeking and fullscreen; native controls remain available without JavaScript. Dataset thumbnails also allow direct selection. If autoplay is blocked, a Play videos button appears. Reduced-motion preferences start playback paused.
+The carousel advances when a video ends, in this circular order: ImageNet-100 → CIFAR-10 → CIFAR-100 → MNIST → Food-101 → Tiny ImageNet → ImageNet-100. The arrows, dataset buttons and left/right keyboard shortcuts allow manual navigation. Custom controls support pausing, restarting, seeking and fullscreen; native controls remain available without JavaScript. Dataset-name buttons also allow direct selection. If autoplay is blocked, a Play videos button appears. Reduced-motion preferences start playback paused.
 
 ## Publish with GitHub Pages
 
