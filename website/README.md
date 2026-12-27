@@ -6,7 +6,7 @@ The carousel advances when a video ends, in this circular order: ImageNet-100 �
 
 ## Publish with GitHub Pages
 
-After merging this branch, open repository **Settings → Pages**, choose **Deploy from a branch**, and select **main / (root)**. The interactive page will be at <https://dhrubosaha.github.io/ZENITH/website/>. GitHub Pages is not currently enabled for this repository; the README's interactive link becomes live after that setup. No custom Actions workflow or docs directory is required. GitHub may create its own Pages deployment run.
+GitHub Pages is configured to publish from **main / (root)**. To configure it again, open repository **Settings → Pages**, choose **Deploy from a branch**, and select that source. The interactive page will be at <https://dhrubosaha.github.io/ZENITH/website/>. The root site address redirects to the interactive page, and the README links directly to it. No custom Actions workflow or docs directory is required. GitHub may create its own Pages deployment run.
 
 GitHub sanitizes README HTML and removes scripts, so a carousel with working arrows cannot run inside README.md itself. The Overview therefore shows a looping GIF preview linked to this page.
 
