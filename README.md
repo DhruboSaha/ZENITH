@@ -2,8 +2,8 @@
   ZENITH: An Algorithm for Automatic Learning Rate Scheduling
 </h1>
 
-<h3 align="center">AAAI 2027</h3>
-<h3 align="center">Dhrubo Saha</h3>
+<h2 align="center">AAAI 2027</h3>
+<h2 align="center">Dhrubo Saha</h3>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2601.15212">
