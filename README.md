@@ -108,15 +108,17 @@ loss, and accuracy. You can read the results or run the cells one at a time.
 | CIFAR-10 | VGG19 | [Notebook](examples/CIFAR10_PyTorch.ipynb) | [Notebook](examples/CIFAR10_TensorFlow.ipynb) |
 | CIFAR-100 | ResNet50 | [Notebook](examples/CIFAR100_PyTorch.ipynb) | [Notebook](examples/CIFAR100_TensorFlow.ipynb) |
 | Food-101 | DLA | [Notebook](examples/Food101_PyTorch.ipynb) | [Notebook](examples/Food101_TensorFlow.ipynb) |
+| Tiny ImageNet | GoogLeNet (Inception) | [Notebook](examples/TinyImageNet_PyTorch.ipynb) | [Notebook](examples/TinyImageNet_TensorFlow.ipynb) |
 | ImageNet-100 | DenseNet121 | [Notebook](examples/ImageNet100_PyTorch.ipynb) | [Notebook](examples/ImageNet100_TensorFlow.ipynb) |
 
 All examples use an initial LR of `0.1`, a window size of `5000`, and batch
 size `128`, with the remaining SGD parameters at their defaults. CIFAR-10 uses
-seed `44`; MNIST, CIFAR-100, Food-101, and ImageNet-100 use seed `42`, following their reference
-experiments. Each notebook defines its model, data preparation, optimizer,
-and training loop. Training uses the full official training split, and the
-full labeled evaluation split is evaluated after each epoch: the validation
-split for ImageNet-100, and the test split for the other datasets.
+seed `44`; MNIST, CIFAR-100, Food-101, Tiny ImageNet, and ImageNet-100 use seed `42`,
+following their reference experiments. Each notebook defines its model, data
+preparation, optimizer, and training loop. Training uses the full official
+training split, and the full labeled evaluation split is evaluated after each
+epoch: the validation split for Tiny ImageNet and ImageNet-100, and the test
+split for the other datasets.
 
 ### 🛠️ Notebook setup
 
