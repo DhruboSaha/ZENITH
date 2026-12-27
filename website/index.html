@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how ZENITH adjusts the learning rate across six training experiments.">
+  <title>ZENITH — Automatic Learning Rate Scheduling</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="carousel.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ZENITH: An Algorithm for Automatic Learning Rate Scheduling</h1>
+      <p class="conference">AAAI 2027</p>
+      <p class="author">Dhrubo Saha</p>
+      <nav class="project-links" aria-label="Project links">
+        <a href="https://arxiv.org/abs/2601.15212">arXiv: 2601.15212</a>
+        <a href="https://github.com/DhruboSaha/ZENITH">GitHub</a>
+      </nav>
+    </header>
+
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">📖 Overview</h2>
+      <p>ZENITH automatically adjusts the learning rate during training to achieve strong performance in less time. You do not need to manually design a learning-rate schedule using step decay, cosine annealing, or other methods.</p>
+      <p>ZENITH is available for SGD, Adam, and AdamW in PyTorch and TensorFlow/Keras. Replace your standard optimizer with its ZENITH counterpart (e.g., ZENITH_SGD instead of SGD) and keep your usual training loop. If you use ZENITH, you do not need a separate learning rate schedule because ZENITH will take care of it automatically.</p>
+
+      <figure class="carousel" aria-label="ZENITH training videos" aria-roledescription="carousel" tabindex="0">
+        <div class="video-row">
+          <button class="arrow" id="previous" type="button" aria-label="Previous video: Tiny ImageNet" title="Previous: Tiny ImageNet">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <div class="video-frame">
+            <video id="training-video" src="assets/videos/ImageNet100.mp4" controls autoplay muted playsinline preload="auto" poster="assets/posters/ImageNet100.png" aria-label="ImageNet-100 training animation">
+              Your browser does not support embedded video. <a href="assets/videos/ImageNet100.mp4">Open the ImageNet-100 video.</a>
+            </video>
+            <button id="start-playback" class="start-playback" type="button" hidden>Play videos</button>
+          </div>
+          <button class="arrow" id="next" type="button" aria-label="Next video: CIFAR-10" title="Next: CIFAR-10">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <nav class="dataset-list" aria-label="Choose a dataset">
+            <button type="button" data-index="0" aria-current="true">ImageNet-100</button>
+            <button type="button" data-index="1">CIFAR-10</button>
+            <button type="button" data-index="2">CIFAR-100</button>
+            <button type="button" data-index="3">MNIST</button>
+            <button type="button" data-index="4">Food-101</button>
+            <button type="button" data-index="5">Tiny ImageNet</button>
+          </nav>
+          <p id="video-status" class="sr-only" aria-live="polite" aria-atomic="true">ImageNet-100, video 1 of 6.</p>
+          <p id="video-error" class="video-error" role="status" hidden>This video could not load. Try another dataset or <a id="open-video" href="assets/videos/ImageNet100.mp4">open the video directly</a>.</p>
+        </figcaption>
+      </figure>
+      <noscript><p>Use the video controls to play ImageNet-100. Enable JavaScript to switch datasets automatically or use the arrows.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>
