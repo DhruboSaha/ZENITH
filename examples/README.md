@@ -69,3 +69,10 @@ class IDs are included in both notebooks; the loader selects those classes
 from an organized full-ImageNet directory too. It checks for 130,000 training
 images and 5,000 validation images with matching class labels. Changing
 `DATA_DIR` lets you keep large datasets on another drive.
+
+## TensorFlow / Keras notes
+
+Custom `GradientTape` loops work with the normal `apply_gradients` interface.
+The Keras parameter is `learning_rate`; PyTorch uses `lr`. These classes
+inherit native Keras SGD, Adam and AdamW; native update rules are retained.
+The `zenith.tensorflow` imports do not load or require PyTorch.

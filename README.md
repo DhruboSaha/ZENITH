@@ -109,11 +109,6 @@ optimizer = ZENITH_Adam(learning_rate=0.001, window_size=5000)
 # optimizer = ZENITH_AdamW(learning_rate=0.001, window_size=5000)
 ```
 
-Custom `GradientTape` loops work with the normal `apply_gradients` interface.
-The Keras parameter is `learning_rate`; PyTorch uses `lr`. These classes
-inherit native Keras SGD, Adam and AdamW; native update rules are retained.
-The `zenith.tensorflow` imports do not load or require PyTorch.
-
 ## 📓 Examples
 
 These notebooks train the reference models from scratch with **ZENITH_SGD**.
