@@ -113,3 +113,15 @@ code { font-family: "SFMono-Regular", Consolas, monospace; }
  .advantage-card { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
  .advantage-card:hover { transform: translateY(-3px) scale(1.015); }
 }
+
+/* Matplotlib tab colors for the baseline comparison. */
+.comparison-headings h3:first-child, .baseline-card h3, .baseline-card .comparison-side { color: #d62728; }
+.comparison-headings h3:last-child, .zenith-card h3, .zenith-card .comparison-side { color: #2ca02c; }
+.baseline-card .advantage-number { background: #d62728; }
+.zenith-card .advantage-number { background: #2ca02c; }
+.baseline-card { border-color: #f0c7c7; }
+.zenith-card { border-color: #c8e6c8; }
+@media (hover: hover) and (pointer: fine) {
+ .baseline-card:hover { border-color: #d62728; box-shadow: 0 10px 26px rgb(214 39 40 / 13%); }
+ .zenith-card:hover { border-color: #2ca02c; box-shadow: 0 10px 26px rgb(44 160 44 / 13%); }
+}
