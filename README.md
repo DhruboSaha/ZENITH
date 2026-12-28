@@ -18,7 +18,7 @@
 
 ZENITH automatically adjusts the learning rate during training to achieve strong performance in less time.
 
-Schedules such as cosine annealing, step decay, and exponential decay require you to choose the decay duration or decay rate before training. But the best choice is usually unknown. Decaying too quickly can lead to poor model performance, while decaying too slowly can make training take longer than necessary.
+Schedules such as cosine annealing, step decay, and exponential decay require you to choose the decay duration before training. But the best choice of decay duration is usually unknown. Decaying too quickly can lead to poor model performance, while decaying too slowly can make training take longer than necessary.
 
 Our ZENITH algorithm handles this automatically. Use it in place of a manually designed learning-rate schedule to achieve strong model performance with less training time. 
 
