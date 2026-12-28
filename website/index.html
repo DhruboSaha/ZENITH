@@ -13,12 +13,12 @@
     <header class="publication-header">
       <h1><strong>ZENITH:</strong> An Algorithm for Automated Learning Rate Adaptation</h1>
       <p class="publication-conference"><strong>AAAI 2027</strong></p>
-      <p class="publication-author"><a href="https://dhrubosahaprofile.netlify.app/">Dhrubo Saha</a></p>
+      <p class="publication-author"><a href="https://dhrubosahaprofile.netlify.app/" target="_blank" rel="noopener noreferrer">Dhrubo Saha</a></p>
       <p class="publication-affiliation">Georgia Institute of Technology</p>
       <nav class="publication-links" aria-label="Project links">
-        <a href="https://arxiv.org/abs/2601.15212"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 11h6M9 15h6"/></svg><span>Paper</span></a>
-        <a href="https://github.com/DhruboSaha/ZENITH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg><span>Code</span></a>
-        <a href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h3v3H8zm5 0h3v3h-3zM8 12v3m5-3v3"/></svg><span>BibTeX</span></a>
+        <a href="https://arxiv.org/abs/2601.15212" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 11h6M9 15h6"/></svg><span>Paper</span></a>
+        <a href="https://github.com/DhruboSaha/ZENITH" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg><span>Code</span></a>
+        <a href="#bibtex" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h3v3H8zm5 0h3v3h-3zM8 12v3m5-3v3"/></svg><span>BibTeX</span></a>
       </nav>
       <h2 class="tldr-heading">Overview</h2>
       <p class="tldr">ZENITH automatically adjusts the learning rate during training to achieve strong performance in less time.</p>
@@ -35,7 +35,7 @@
           <div class="media-player" id="media-player">
             <div class="video-frame">
               <video id="training-video" src="assets/videos/ImageNet100.mp4?v=qk60-v2" controls autoplay muted playsinline preload="auto" poster="assets/posters/ImageNet100.png?v=qk60-v2" aria-label="ImageNet-100 training animation">
-                Your browser does not support embedded video. <a href="assets/videos/ImageNet100.mp4?v=qk60-v2">Open the ImageNet-100 video.</a>
+                Your browser does not support embedded video. <a href="assets/videos/ImageNet100.mp4?v=qk60-v2" target="_blank" rel="noopener noreferrer">Open the ImageNet-100 video.</a>
               </video>
               <button id="fullscreen" class="icon-button fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
               <button id="start-playback" class="start-playback" type="button" hidden>Play videos</button>
@@ -57,7 +57,7 @@
 <button class="thumbnail" type="button" data-index="4" aria-pressed="false" aria-label="Show Food-101"><span>Food-101</span></button>
 <button class="thumbnail" type="button" data-index="5" aria-pressed="false" aria-label="Show Tiny ImageNet"><span>Tiny ImageNet</span></button></nav>
           <p id="video-status" class="sr-only" aria-live="polite" aria-atomic="true">ImageNet-100, video 1 of 6.</p>
-          <p id="video-error" class="video-error" role="status" hidden>This video could not load. Try another dataset or <a id="open-video" href="assets/videos/ImageNet100.mp4?v=qk60-v2">open the video directly</a>.</p>
+          <p id="video-error" class="video-error" role="status" hidden>This video could not load. Try another dataset or <a id="open-video" href="assets/videos/ImageNet100.mp4?v=qk60-v2" target="_blank" rel="noopener noreferrer">open the video directly</a>.</p>
         </figcaption>
       </figure>
       <noscript><p>Use the video controls to play ImageNet-100. Enable JavaScript to switch datasets automatically or use the arrows.</p></noscript>
@@ -67,7 +67,7 @@
       <h2 id="results-title">Results</h2>
       <p class="section-intro">ZENITH achieves higher model accuracy in less wall-clock time than baselines. ZENITH is the only automatic scheduler that achieves higher test accuracy than vanilla SGD, while requiring only 54% of the training time of vanilla SGD.</p>
       <figure class="results-figure">
-        <a href="assets/figures/figure2.png" aria-label="Open Figure 2 at full resolution"><img src="assets/figures/figure2.png" width="2535" height="1950" loading="lazy" alt="Figure 2: Training loss and test accuracy against wall-clock time on MNIST, CIFAR-10, CIFAR-100, Food-101, Tiny ImageNet, and ImageNet-100, comparing ZENITH with baseline methods."></a>
+        <a href="assets/figures/figure2.png" aria-label="Open Figure 2 at full resolution" target="_blank" rel="noopener noreferrer"><img src="assets/figures/figure2.png" width="2535" height="1950" loading="lazy" alt="Figure 2: Training loss and test accuracy against wall-clock time on MNIST, CIFAR-10, CIFAR-100, Food-101, Tiny ImageNet, and ImageNet-100, comparing ZENITH with baseline methods."></a>
         <figcaption>Training loss and test accuracy versus wall-clock time across six image classification experiments. Training loss magnitudes are scaled by a factor of 10 or 100 for visual clarity.</figcaption>
       </figure>
     </section>
