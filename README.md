@@ -16,9 +16,13 @@
 
 ## 📖 Overview
 
-ZENITH automatically adjusts the learning rate during training to achieve strong performance in less time. You do not need to manually design a learning-rate schedule using step decay, cosine annealing, or other methods. 
+ZENITH automatically adjusts the learning rate during training to achieve strong performance in less time.
 
-ZENITH is available for SGD, Adam, and AdamW in PyTorch and TensorFlow/Keras. Replace your standard optimizer with its ZENITH counterpart (e.g., ZENITH_SGD instead of SGD) and keep your usual training loop. If you use ZENITH, you do not need a separate learning rate schedule because ZENITH will take care of it automatically.
+Schedules such as cosine annealing, step decay, and exponential decay require you to choose the decay duration or decay rate before training. But the best choice is usually unknown. Decaying too quickly can lead to poor model performance, while decaying too slowly can make training take longer than necessary.
+
+Our ZENITH algorithm handles this automatically. Use it in place of a manually designed learning-rate schedule to achieve strong model performance with less training time. 
+
+ZENITH is available for SGD, Adam, and AdamW in PyTorch and TensorFlow/Keras. Replace your standard optimizer with its ZENITH counterpart (e.g., ZENITH_SGD instead of SGD) and keep your usual training loop.
 
 ## ⚙️ How ZENITH works
 
