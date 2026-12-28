@@ -2,8 +2,10 @@
   <strong>ZENITH:</strong> An Algorithm for Automated Learning Rate Adaptation
 </h1>
 
-<p align="center"><img src="website/assets/aaai-2027.svg" alt="AAAI 2027" width="180" height="34"></p>
-<h3 align="center">Dhrubo Saha</h3>
+<p align="center">
+  <img src="website/assets/aaai-2027.svg" alt="AAAI 2027" width="180" height="34"><br>
+  <strong>Dhrubo Saha</strong>
+</p>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2601.15212">
