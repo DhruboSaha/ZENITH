@@ -22,8 +22,6 @@ Schedules such as cosine annealing, step decay, and exponential decay require yo
 
 The ZENITH algorithm handles this automatically. Use it in place of a manually designed learning-rate schedule to achieve strong model performance with less training time. 
 
-ZENITH is available for SGD, Adam, and AdamW in PyTorch and TensorFlow/Keras. Replace your standard optimizer with its ZENITH counterpart (e.g., ZENITH_SGD instead of SGD) and keep your usual training loop.
-
 ## ⚙️ How ZENITH works
 
 ZENITH tracks the gradient magnitude, called the gradient norm, during training. As the gradient norm decreases, ZENITH uses this signal to lower the learning rate, as shown below.
@@ -53,7 +51,7 @@ The distribution is named `zenith-optim`; the Python import is `zenith`.
 These commands install from this repository and do not assume a PyPI release.
 
 ## 🚀 Usage
-
+ZENITH is available for SGD, Adam, and AdamW in PyTorch and TensorFlow/Keras.
 Use `ZENITH_SGD` in place of SGD and keep your usual training loop. You still need to set the initial learning rate as usual.
 
 ### 🔥 PyTorch
